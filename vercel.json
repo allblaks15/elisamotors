@@ -5,27 +5,27 @@
   "cleanUrls": false,
   "redirects": [
     {
-      "source": "/cars/:path*",
+      "source": "/cars/(.*)",
       "destination": "/garage/",
       "permanent": true
     },
     {
-      "source": "/make/:path*",
+      "source": "/make/(.*)",
       "destination": "/garage/",
       "permanent": true
     },
     {
-      "source": "/body-type/:path*",
+      "source": "/body-type/(.*)",
       "destination": "/garage/",
       "permanent": true
     },
     {
-      "source": "/fuel/:path*",
+      "source": "/fuel/(.*)",
       "destination": "/garage/",
       "permanent": true
     },
     {
-      "source": "/import-from/:path*",
+      "source": "/import-from/(.*)",
       "destination": "/garage/",
       "permanent": true
     },

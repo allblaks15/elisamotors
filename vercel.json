@@ -2,5 +2,642 @@
   "buildCommand": "node src/build.js",
   "outputDirectory": "dist",
   "installCommand": "",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/cars/:path*",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/make/:path*",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/body-type/:path*",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/fuel/:path*",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/import-from/:path*",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/import-request/",
+      "destination": "/garage/book/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-import-a-car-to-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/armoured-suv-price-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-suv-under-5-million-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/buy-cars-from-japanese-auctions-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/car-asset-finance-and-insurance-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/car-import-duty-exemptions-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/car-import-scams-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/car-shipping-lines-to-mombasa/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cheap-alternatives-to-prado-harrier-cx5/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cheap-japanese-cars-under-1-million-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/check-mileage-japanese-cars-kenya/",
+      "destination": "/garage/car-inspection/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/commercial-vehicle-imports-from-japan-kenya/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/compact-suv-imports-from-japan-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/g-wagon-import-duty-crsp-kenya/",
+      "destination": "/garage/mercedes-benz-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/g-wagon-maintenance-cost-kenya/",
+      "destination": "/garage/mercedes-benz-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/g-wagon-price-by-year-kenya/",
+      "destination": "/garage/mercedes-benz-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/g-wagon-price-in-kenya/",
+      "destination": "/garage/mercedes-benz-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/harrier-cx5-maintenance-cost-kenya/",
+      "destination": "/garage/car-service/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/harrier-cx5-prado-price-by-year-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/harrier-cx5-prado-tx-price-in-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hybrid-and-electric-car-imports-kenya/",
+      "destination": "/garage/hybrid-car-service/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/import-cars-from-japan-to-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/import-cars-from-uk-to-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/import-german-cars-from-uk-to-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/import-range-rover-from-uk-to-kenya/",
+      "destination": "/garage/range-rover-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/import-subaru-from-japan-to-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/japanese-car-auction-sheet-guide/",
+      "destination": "/garage/car-inspection/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/japanese-car-english-conversion-nairobi/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kenya-8-year-rule-car-import/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kra-crsp-valuation-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kra-import-duty-calculator-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/land-cruiser-70-series-price-in-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/land-cruiser-v8-grades-explained-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/land-cruiser-v8-import-duty-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/land-cruiser-v8-vs-nissan-patrol-vs-range-rover/",
+      "destination": "/garage/range-rover-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/land-rover-defender-price-in-kenya/",
+      "destination": "/garage/range-rover-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/land-rover-discovery-price-in-kenya/",
+      "destination": "/garage/range-rover-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/locally-used-vs-import-car-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/luxury-suv-hire-vs-buy-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/luxury-van-import-kenya/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mazda-cx-5-diesel-problems-kenya/",
+      "destination": "/garage/car-service/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mazda-cx-5-price-in-kenya/",
+      "destination": "/garage/car-service/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mazda-cx-5-vs-toyota-harrier/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mercedes-benz-suv-prices-kenya/",
+      "destination": "/garage/mercedes-benz-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mercedes-g63-amg-price-in-kenya/",
+      "destination": "/garage/mercedes-benz-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mombasa-port-car-clearing-guide/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mombasa-to-nairobi-car-transport/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ntsa-registration-imported-car-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/prado-tx-common-problems-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/qisj-inspection-kenya/",
+      "destination": "/garage/car-inspection/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/range-rover-evoque-price-in-kenya/",
+      "destination": "/garage/range-rover-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/range-rover-maintenance-cost-kenya/",
+      "destination": "/garage/range-rover-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/range-rover-price-by-year-kenya/",
+      "destination": "/garage/range-rover-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/range-rover-price-in-kenya/",
+      "destination": "/garage/range-rover-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/range-rover-sport-price-in-kenya/",
+      "destination": "/garage/range-rover-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/range-rover-trims-explained-kenya/",
+      "destination": "/garage/range-rover-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/range-rover-velar-price-in-kenya/",
+      "destination": "/garage/range-rover-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/range-rover-vogue-price-in-kenya/",
+      "destination": "/garage/range-rover-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/returning-residents-car-import-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/roro-vs-container-shipping-to-mombasa/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sbt-be-forward-vs-local-car-importer-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/start-car-import-business-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/suv-accessories-upgrades-kenya/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/toyota-harrier-price-in-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/toyota-land-cruiser-200-price-in-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/toyota-land-cruiser-300-price-in-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/toyota-land-cruiser-v8-price-in-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/toyota-prado-price-in-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/toyota-prado-vs-mitsubishi-pajero/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/toyota-v8-fuel-consumption-maintenance-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/toyota-v8-price-by-year-kenya/",
+      "destination": "/garage/toyota-specialist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/uk-car-export-documents-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/uk-vs-japan-car-imports-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/where-to-buy-cars-in-uk-for-export-to-kenya/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/brand-chassis-specific-searches-very-common-in-kenya/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/car-brand-specialist-garages-very-high-search-volume-in-kenya/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/chassis-specific-comparisons-decision-queries-high-intent-research/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/chassis-specific-pricing-quotation-queries-bottom-of-funnel/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/known-kenyan-body-builders-branded-searches/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/location-specific-searches-nairobi-major-kenyan-towns/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/location-specific-searches-other-kenyan-towns-cities/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/long-tail-informational-question-based-searches/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/long-tail-model-application-location-combinations-ready-for-programmatic-landing-pages/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/problem-based-symptom-searches-how-clients-search-when-broken-down/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/spare-parts-tyres-closely-tied-to-garage-searches/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/swahili-local-kenyan-chassis-specific-searches/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/swahili-local-kenyan-colloquial-searches/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/eicher-truck-body-builders-in-kenya-2/",
+      "destination": "/blog/eicher-truck-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/faw-truck-body-builders-in-kenya-2/",
+      "destination": "/blog/faw-truck-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/foton-truck-body-builders-in-kenya-2/",
+      "destination": "/blog/foton-truck-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hino-truck-body-builders-in-kenya-2/",
+      "destination": "/blog/hino-truck-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/isuzu-frr-body-building-cost-in-kenya-2/",
+      "destination": "/blog/isuzu-frr-body-building-cost-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/isuzu-fvz-tipper-body-price-in-kenya-2/",
+      "destination": "/blog/isuzu-fvz-tipper-body-price-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/jac-truck-body-builders-in-kenya-2/",
+      "destination": "/blog/jac-truck-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/man-truck-body-builders-in-kenya-2/",
+      "destination": "/blog/man-truck-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mitsubishi-canter-body-builders-in-kenya-2/",
+      "destination": "/blog/mitsubishi-canter-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scania-truck-body-builders-in-kenya-2/",
+      "destination": "/blog/scania-truck-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shacman-truck-body-builders-in-kenya-2/",
+      "destination": "/blog/shacman-truck-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sinotruk-howo-body-builders-in-kenya-2/",
+      "destination": "/blog/sinotruk-howo-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tata-truck-body-builders-in-kenya-2/",
+      "destination": "/blog/tata-truck-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ud-trucks-body-builders-in-kenya-2/",
+      "destination": "/blog/ud-trucks-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/volvo-truck-body-builders-in-kenya-2/",
+      "destination": "/blog/volvo-truck-body-builders-in-kenya/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/associated-vehicle-assemblers-kenya/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/banbros-limited-kenya/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bhachu-industries-limited-kenya/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cfao-mobility-truck-body-builders/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/choda-fabricators-limited/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/isuzu-east-africa-body-builders/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kehar-singh-east-africa-ltd/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/labh-singh-harnam-singh-kenya/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/master-fabricators-limited-nairobi/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/q-c-bodies-limited-nairobi/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/randall-steel-limited-kenya/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sai-raj-limited-truck-bodies/",
+      "destination": "/garage/body-fabrication/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cfao-motors-service-center-nairobi/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cmc-motors-service-center/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/crown-motors-nairobi/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dt-dobie-service-center-nairobi/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kingsway-tyres-nairobi/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/simba-colt-service-center-nairobi/",
+      "destination": "/garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vehicare-limited-nairobi/",
+      "destination": "/garage/",
+      "permanent": true
+    }
+  ]
 }

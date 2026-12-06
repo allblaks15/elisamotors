@@ -131,7 +131,7 @@ ${checks([
   '<b>Honest mechanics, clear quotes:</b> we diagnose first, explain the problem and agree the price with you before any work starts.',
   '<b>Computerised diagnostics:</b> modern scan tools read every control module, so we fix the cause instead of guessing.',
   '<b>Quality parts:</b> genuine or OEM-grade parts, with the old parts shown to you on request.',
-  '<b>Car import experience:</b> the same team that inspects the cars we import from Japan and the UK checks yours.',
+  '<b>Body builders on site:</b> our fabrication team builds and repairs truck, lorry and van bodies alongside the mechanical workshop.',
   '<b>WhatsApp updates:</b> photos and progress updates while your car is with us.',
   '<b>Business and fleet cars welcome:</b> we service company cars and small fleets on an agreed schedule.',
 ])}
@@ -151,7 +151,7 @@ ${areasHtml}`,
       ['Do you service company and fleet vehicles?', 'Yes. We service company cars and small fleets on an agreed schedule, with one point of contact and clear service records.'],
       ['How do I find trusted, honest mechanics in Nairobi?', 'Look for a garage that diagnoses before quoting, agrees the price before starting, uses quality parts and shows you the old parts. That is exactly how we work, and we keep you updated on WhatsApp.'],
       ['Is your garage affordable?', 'We quote clearly before any work and only fix what your car needs, so there are no surprise bills. For routine work, a regular service usually costs far less than the repairs it prevents.'],
-      ['Do you service second hand and newly imported cars?', 'Yes. Many of our customers drive second hand or newly imported cars. We recommend a full service and check-up soon after you buy one, so you know its true condition.'],
+      ['Do you service second hand cars?', 'Yes. Many of our customers drive second hand cars. We recommend a full service and check-up soon after you buy one, so you know its true condition.'],
     ],
   });
 
@@ -278,8 +278,8 @@ ${checks(['Engine and gearbox condition, leaks and noises', 'Computerised scan f
 <p>A general car check-up is ideal before a long safari, after a breakdown or when something just does not feel right. We inspect the key systems, scan for faults and tell you what needs attention now and what can wait.</p>
 <h2>NTSA inspection preparation</h2>
 <p>Before an NTSA motor vehicle inspection, we check the items inspectors look at, such as brakes, lights, tyres, suspension, steering, wipers and emissions, and fix any problems so your car passes first time.</p>
-<h2>Inspection for imported cars</h2>
-<p>We import cars from Japan and the UK, so we know what to look for on a newly imported car. If you bought a car through another importer, our check-up confirms its condition after it lands. Planning to import? See our <a href="/cars/">car import catalogue</a>.</p>
+<h2>Inspection for second-hand and newly registered cars</h2>
+<p>Just bought a second-hand car, or one that has recently arrived in Kenya? Our check-up confirms its real condition: hidden accident repairs, fault codes, mileage history and the state of the engine, gearbox and suspension. Book it before you pay, or straight after buying.</p>
 ${brandsHtml}
 ${areasHtml}`,
     faq: [
@@ -383,12 +383,11 @@ ${areasHtml}`,
       body: `
 ${b.img ? `<figure class="garage-photo"><img src="${b.img}" alt="${esc(`${b.name} service and repair in Nairobi`)}" title="${esc(`${b.name} specialist garage Nairobi`)}" width="1200" height="800" loading="lazy"><figcaption>${esc(b.name)}: representative photo.</figcaption></figure>` : ''}
 <h2>${b.name} models we service</h2>
-<p>We service and repair ${b.models.slice(0, -1).join(', ')} and ${b.models.at(-1)}, whether bought locally or imported from Japan or the UK.</p>
+<p>We service and repair ${b.models.slice(0, -1).join(', ')} and ${b.models.at(-1)}, whatever their age or mileage.</p>
 <h2>Common ${b.name} jobs we handle</h2>
 ${checks(b.jobs)}
 <h2>${b.name} servicing</h2>
 <p>We service your ${b.name} with the correct oil specification, quality filters and parts, and reset the service indicator. Moreover, a full diagnostic scan at every service catches faults early, before they become expensive repairs.</p>
-<p>Want to buy one? See our ${b.make ? `<a href="/make/${b.make}/">${b.name} import prices</a>` : 'import catalogue'}.</p>
 ${areasHtml}`,
       faq: [
         [`Do you service and repair ${b.name} in Nairobi?`, `Yes. We service and repair ${b.models.slice(0, 4).join(', ')} and other ${b.name} models, including diagnostics, servicing and mechanical repairs.`],
@@ -407,7 +406,7 @@ ${areasHtml}`,
       description: `Book a car service, repair, diagnostic test or check-up at ${g.name} in Nairobi. Choose a date and we confirm on WhatsApp.`,
       jsonld: [cr.ld, autoRepairLd],
       body: `<div class="wrap">${cr.html}
-<header class="page-head" style="padding-bottom:12px"><span class="eyebrow" style="color:var(--accent)">${esc(g.name)}</span><h1>Order form: garage services, accident repair &amp; car imports</h1><p>Choose what you need, tell us about your car and send it straight to our WhatsApp. Add photos for accident repairs.</p>${serviceNav('book')}</header>
+<header class="page-head" style="padding-bottom:12px"><span class="eyebrow" style="color:var(--accent)">${esc(g.name)}</span><h1>Order form: car service, repairs, accident repair &amp; body fabrication</h1><p>Choose what you need, tell us about your car and send it straight to our WhatsApp. Add photos for accident repairs.</p>${serviceNav('book')}</header>
 <div class="two-col" style="padding-bottom:48px">
   <div class="wizard">
     ${requestFormHtml({ makes: MAKES, I, service: 'repair' })}

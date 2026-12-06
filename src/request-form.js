@@ -1,11 +1,11 @@
 // One order form for everything Elisa Motors does: accident repair, repairs, servicing, check-ups,
-// diagnostics, hybrid service and car imports. Fields appear for the service chosen (data-for="...").
+// diagnostics, hybrid service and truck & van body fabrication. Fields appear for the service chosen (data-for="...").
 // Submitting opens WhatsApp with the full request (photos are shared too on phones that support it)
 // and emails a copy via send-order.php. Behaviour lives in assets/js/app.js ([data-request-form]).
 
 export const REQUEST_SERVICES = [
   ['accident', 'Accident repair'], ['repair', 'Repair'], ['service', 'Car service'], ['checkup', 'Check-up / inspection'],
-  ['diagnostics', 'Diagnostics'], ['hybrid', 'Hybrid car service'], ['fabrication', 'Body fabrication (vans & trucks)'], ['import', 'Import a car'], ['other', 'Other'],
+  ['diagnostics', 'Diagnostics'], ['hybrid', 'Hybrid car service'], ['fabrication', 'Body fabrication (vans & trucks)'], ['other', 'Other'],
 ];
 // Common motor insurers in Kenya, for the customer to say who THEIR insurer is (not an approval claim)
 const INSURERS = ['Jubilee', 'Britam', 'CIC', 'APA', 'Madison', 'Old Mutual (UAP)', 'GA Insurance', 'ICEA LION', 'Heritage', 'Directline', 'Kenindia', 'Sanlam', 'First Assurance', 'Geminia', 'Occidental', 'Pacis', 'Trident', 'Takaful'];
@@ -27,7 +27,7 @@ export function requestFormHtml({ makes, I, service = 'accident', idPrefix = 'rf
   <div class="grid-2">
     <label class="field"><span>Car make <b class="req">*</b></span><select name="make" required><option value="">Choose make…</option><optgroup label="Our specialists">${opt(LEAD)}</optgroup><optgroup label="Other makes">${opt(otherMakes)}</optgroup><optgroup label="Trucks & lorries">${opt(TRUCKS)}<option>Other</option></optgroup></select></label>
     <label class="field"><span>Model <b class="req">*</b></span><input name="model" required placeholder="e.g. Range Rover Sport, C200, X5, Prado"></label>
-    <label class="field"><span data-for="${GARAGE}">Year</span><span data-for="import" hidden>Year from</span><select name="year"><option value="">Select year</option>${opt(Array.from({ length: 25 }, (_, i) => year - i))}</select></label>
+    <label class="field"><span>Year</span><select name="year"><option value="">Select year</option>${opt(Array.from({ length: 25 }, (_, i) => year - i))}</select></label>
     <label class="field" data-for="${GARAGE}"><span>Registration no. <span class="muted small">(optional)</span></span><input name="reg" placeholder="e.g. KDA 123A" autocomplete="off"></label>
   </div>
 
@@ -43,16 +43,8 @@ export function requestFormHtml({ makes, I, service = 'accident', idPrefix = 'rf
     <div class="field"><span class="field-label">Can the car be driven?</span>${chips('drivable', ['Yes', 'No, it needs towing'])}</div>
   </fieldset>
 
-  <fieldset class="rf-group" data-for="import" hidden>
-    <legend>Import details</legend>
-    <div class="grid-2">
-      <label class="field"><span>Budget (landed, KES)</span><select name="budget">${opt(['Not sure yet', 'Under 2M', '2M – 4M', '4M – 7M', '7M – 12M', '12M – 20M', 'Above 20M'])}</select></label>
-      <label class="field"><span>Import from</span><select name="origin">${opt(['Best price (any)', 'Japan', 'UK', 'South Africa'])}</select></label>
-    </div>
-    <div class="field"><span class="field-label">How will you pay?</span>${chips('finance', ['Cash', 'Bank / asset finance', 'Need help with finance'])}</div>
-  </fieldset>
 
-  <label class="field"><span data-for="accident,repair,diagnostics,hybrid">What is wrong with the car?</span><span data-for="service,checkup,other" hidden>Anything we should know?</span><span data-for="fabrication" hidden>Describe the body you need (size, material, use)</span><span data-for="import" hidden>Preferred version, colour or features</span>
+  <label class="field"><span data-for="accident,repair,diagnostics,hybrid">What is wrong with the car?</span><span data-for="service,checkup,other" hidden>Anything we should know?</span><span data-for="fabrication" hidden>Describe the body you need (size, material, use)</span>
     <textarea name="notes" rows="3" placeholder="e.g. front bumper and headlight damaged, check engine light on, AC not cooling, service due at 60,000 km…"></textarea></label>
 
   <label class="field rf-photos" data-for="${GARAGE}"><span>Photos <span class="muted small" data-for="accident">(recommended: damage and number plate)</span><span class="muted small" data-for="repair,service,checkup,diagnostics,hybrid,fabrication,other" hidden>(optional)</span></span>

@@ -55,32 +55,74 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Isuzu_NQR,_White_Truck,.jpg"
  },
-  "fabrication2": {
-   "file": "lorry-dropside-body-fabrication-nairobi.webp",
-   "title": "6th Gen 2000s Mitsubishi Fuso Canter Philippines.jpg",
-   "artist": "Chaz Mikhael",
-   "license": "Copyrighted free use",
-   "source": "https://commons.wikimedia.org/wiki/File:6th_Gen_2000s_Mitsubishi_Fuso_Canter_Philippines.jpg"
-  },
-  "elisaFab1": {
-   "file": "elisa-fabrication-commercial-solutions.webp",
-   "title": "Elisa Motors Commercial Vehicle Fabrication & Body Building",
-   "artist": "Elisa Motors",
-   "license": "Own artwork",
-   "source": "https://elisamotors.co.ke/garage/body-fabrication/"
-  },
-  "elisaFab2": {
-   "file": "elisa-fabrication-fleet-showcase.webp",
-   "title": "Elisa Motors Truck & Trailer Fabrication Services",
-   "artist": "Elisa Motors",
-   "license": "Own artwork",
-   "source": "https://elisamotors.co.ke/garage/body-fabrication/"
-  },
-  "elisaFab3": {
-   "file": "elisa-fabrication-vehicle-showcase.webp",
-   "title": "Elisa Motors Commercial Vehicle Fabrication Showcase",
-   "artist": "Elisa Motors",
-   "license": "Own artwork",
-   "source": "https://elisamotors.co.ke/garage/body-fabrication/"
-  }
+ "fabrication2": {
+  "file": "lorry-dropside-body-fabrication-nairobi.webp",
+  "title": "6th Gen 2000s Mitsubishi Fuso Canter Philippines.jpg",
+  "artist": "Chaz Mikhael",
+  "license": "Copyrighted free use",
+  "source": "https://commons.wikimedia.org/wiki/File:6th_Gen_2000s_Mitsubishi_Fuso_Canter_Philippines.jpg"
+ },
+ "elisaFab1": {
+  "file": "elisa-fabrication-commercial-solutions.webp",
+  "title": "Elisa Motors Commercial Vehicle Fabrication & Body Building",
+  "artist": "Elisa Motors",
+  "license": "Own artwork",
+  "source": "https://elisamotors.co.ke/garage/body-fabrication/"
+ },
+ "elisaFab2": {
+  "file": "elisa-fabrication-fleet-showcase.webp",
+  "title": "Elisa Motors Truck & Trailer Fabrication Services",
+  "artist": "Elisa Motors",
+  "license": "Own artwork",
+  "source": "https://elisamotors.co.ke/garage/body-fabrication/"
+ },
+ "elisaFab3": {
+  "file": "elisa-fabrication-vehicle-showcase.webp",
+  "title": "Elisa Motors Commercial Vehicle Fabrication Showcase",
+  "artist": "Elisa Motors",
+  "license": "Own artwork",
+  "source": "https://elisamotors.co.ke/garage/body-fabrication/"
+ },
+ "brand-range-rover": {
+  "file": "range-rover-specialist-garage-nairobi.webp",
+  "title": "Land Rover Range Rover Sport L494 FL Santorini Black (4).jpg",
+  "artist": "Damian B Oh",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Land_Rover_Range_Rover_Sport_L494_FL_Santorini_Black_(4).jpg"
+ },
+ "brand-mercedes-benz": {
+  "file": "mercedes-benz-specialist-garage-nairobi.webp",
+  "title": "MERCEDES-BENZ G-CLASS (W463) China (2).jpg",
+  "artist": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_G-CLASS_(W463)_China_(2).jpg"
+ },
+ "brand-bmw": {
+  "file": "bmw-specialist-garage-nairobi.webp",
+  "title": "2020 BMW X5 G05 xDrive30d M Sport, front right, 06-30-2024.jpg",
+  "artist": "Ethan Llamas",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_BMW_X5_G05_xDrive30d_M_Sport,_front_right,_06-30-2024.jpg"
+ },
+ "brand-audi": {
+  "file": "audi-specialist-garage-nairobi.webp",
+  "title": "Audi Q7 S line (4M, Facelift) – f 05072025.jpg",
+  "artist": "© M 93",
+  "license": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q7_S_line_(4M,_Facelift)_%E2%80%93_f_05072025.jpg"
+ },
+ "brand-porsche": {
+  "file": "porsche-specialist-garage-nairobi.webp",
+  "title": "Porsche Cayenne Macau front view (July 14, 2025).jpg",
+  "artist": "茅野ふたば",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_Macau_front_view_(July_14,_2025).jpg"
+ },
+ "brand-toyota": {
+  "file": "toyota-specialist-garage-nairobi.webp",
+  "title": "TLC Prado 150.jpg",
+  "artist": "Yuri AMbox",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:TLC_Prado_150.jpg"
+ }
 }

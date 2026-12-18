@@ -36,7 +36,30 @@ const FAB_TOPICS = new Set(['Tipper bodies', 'Water bowsers & tankers', 'Exhaust
 const TOPIC_IMG = { 'Accident repair & bodywork': 'accident-car-repair-nairobi', 'Hybrid cars': 'hybrid-car-service-nairobi', 'Diagnostics & auto electrical': 'car-diagnostics-nairobi',
   'Engine, gearbox & mechanical repair': 'car-engine-repair-nairobi', 'Car service & maintenance': 'car-service-oil-check-nairobi', 'Garages & workshops': 'car-mechanic-garage-nairobi' };
 const hashOf = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-const heroOf = (p, sm = false) => GIMG(FAB_TOPICS.has(p.topic) ? FAB_HEROES[hashOf(p.slug) % FAB_HEROES.length] : TOPIC_IMG[p.topic] || 'car-mechanic-garage-nairobi', sm);
+// Body fabrication guides filed under other topics: they also get the Elisa posters
+const FAB_SLUGS = new Set(['isuzu-dmax-utility-service-body-kenya', 'single-cab-utility-service-body-on-isuzu-dmax-nairobi', 'commercial-fleet-body-maintenance-contracts-nairobi',
+  'hydraulic-tipping-wet-kit-installation-on-scania-g460-kenya', 'scania-g460-fifth-wheel-installation-nairobi', 'scania-r450-wet-kit-installation-kenya',
+  'hino-profia-wing-body-repair-kenya', 'isuzu-giga-wing-body-repair-nairobi', 'truck-sub-frame-repair-nairobi',
+  'ashok-leyland-ecomet-1615-body-size', 'bei-ya-body-ya-canter-kenya', 'bei-ya-body-ya-canter-nairobi', 'bei-ya-body-ya-faw-1081-kenya', 'bei-ya-body-ya-isuzu-frr',
+  'bei-ya-body-ya-isuzu-frr-kenya', 'bei-ya-body-ya-isuzu-npr-nairobi', 'bei-ya-body-ya-isuzu-nqr-kenya', 'bei-ya-body-ya-pickup-isuzu-dmax', 'bei-ya-body-ya-toyota-hilux-single-cab',
+  'bei-ya-kutengeneza-body-ya-lorry-kenya', 'best-body-type-for-faw-1081-jk6-in-kenya', 'best-body-type-for-isuzu-frr-in-kenya', 'best-body-type-for-isuzu-nqr-in-kenya',
+  'best-body-type-for-mitsubishi-canter-in-kenya', 'beverage-curtain-sider-body-on-isuzu-frr90n-nairobi', 'body-ya-chuma-ya-isuzu-nqr-nairobi', 'body-ya-chuma-ya-lorry-nairobi',
+  'body-ya-mbao-ya-isuzu-frr-kenya', 'body-ya-mbao-ya-lorry-kenya', 'canter-fe85-body-length-and-width', 'cash-in-transit-armoured-body-on-isuzu-nqr-nairobi',
+  'chequered-plate-truck-flooring-nairobi', 'eicher-pro-5016-single-axle-body-kenya', 'expedition-truck-camper-builders-nairobi', 'faw-j7-tractor-head-coupling-installation-nairobi',
+  'faw-jh6-fifth-wheel-installation-nairobi', 'fundi-wa-body-ya-canter-industrial-area', 'fundi-wa-body-ya-fuso-fi-kenya', 'fundi-wa-body-ya-hino-nairobi',
+  'fundi-wa-body-ya-isuzu-frr-nairobi', 'fundi-wa-body-ya-lorry-nairobi', 'fundi-wa-body-ya-tata-lorry-nairobi', 'fuso-fi-1217r-body-dimensions-kenya', 'fuso-fi-wheelbase-extension-kenya',
+  'fuso-fz-4028-fifth-wheel-installation-nairobi', 'fuso-fz-4928-wet-kit-installation-kenya', 'heavy-haulage-fifth-wheel-installation-on-faw-jh6-nairobi', 'hino-500-body-length-and-payload-kenya',
+  'hino-500-crane-truck-conversion-kenya', 'isuzu-elf-crane-mounting-nairobi', 'isuzu-frr-cesspool-emptier-price-nairobi', 'isuzu-frr-curtain-sider-body-nairobi',
+  'isuzu-frr-rear-door-replacement-nairobi', 'isuzu-frr-sugarcane-transport-body-kenya', 'isuzu-fvm-maximum-body-length-kenya', 'isuzu-fvz-concrete-mixer-mounting-nairobi',
+  'isuzu-giga-fifth-wheel-coupling-replacement-nairobi', 'isuzu-gxz-fifth-wheel-installation-kenya', 'isuzu-gxz-wet-kit-hydraulic-installation-nairobi', 'isuzu-npr-beverage-distribution-body-nairobi',
+  'isuzu-npr-tail-lift-installation-kenya', 'isuzu-npr-wheelbase-and-body-size-kenya', 'isuzu-nps-overland-camper-body-nairobi', 'isuzu-nqr-wheelbase-extension-kenya', 'kuchomelea-body-ya-lorry',
+  'legal-truck-dimensions-in-kenya', 'logbook-change-of-body-type-kenya', 'lorry-wheelbase-extension-nairobi', 'mafundi-wa-body-za-isuzu-mombasa-road',
+  'maximum-legal-body-height-for-isuzu-nqr-kenya', 'maximum-legal-body-length-for-isuzu-frr-in-kenya', 'maximum-truck-height-and-width-in-kenya',
+  'meat-transport-aluminium-body-on-mitsubishi-canter-kenya', 'mercedes-atego-overland-expedition-camper-nairobi', 'municipal-garbage-compactor-body-on-isuzu-fvr-nairobi',
+  'ngo-vehicle-body-conversion-specialists-kenya', 'ntsa-tims-body-conversion-application', 'public-health-requirements-for-meat-transport-trucks-kenya',
+  'self-loader-knuckle-crane-mounting-on-hino-500-kenya', 'sinotruk-h3-10-ton-body-price-nairobi', 'tata-lpt-1216-body-dimensions-kenya', 'truck-side-underrun-protection-bars-kenya',
+  'ud-quester-cwe-body-dimensions-kenya', 'volvo-fmx-rock-dump-body-kenya', 'wing-body-truck-builders-kenya']);
+const heroOf = (p, sm = false) => GIMG(FAB_TOPICS.has(p.topic) || FAB_SLUGS.has(p.slug) ? FAB_HEROES[hashOf(p.slug) % FAB_HEROES.length] : TOPIC_IMG[p.topic] || 'car-mechanic-garage-nairobi', sm);
 // Which order-form option a guide opens with
 const FORM_FOR = { 'Accident repair & bodywork': 'accident', 'Hybrid cars': 'hybrid', 'Diagnostics & auto electrical': 'diagnostics', 'Car service & maintenance': 'service', 'Engine, gearbox & mechanical repair': 'repair', 'Garages & workshops': 'repair' };
 const formFor = (p) => (FAB_TOPICS.has(p.topic) ? 'fabrication' : FORM_FOR[p.topic] || 'repair');

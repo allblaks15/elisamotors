@@ -58,7 +58,10 @@ const FAB_SLUGS = new Set(['isuzu-dmax-utility-service-body-kenya', 'single-cab-
   'meat-transport-aluminium-body-on-mitsubishi-canter-kenya', 'mercedes-atego-overland-expedition-camper-nairobi', 'municipal-garbage-compactor-body-on-isuzu-fvr-nairobi',
   'ngo-vehicle-body-conversion-specialists-kenya', 'ntsa-tims-body-conversion-application', 'public-health-requirements-for-meat-transport-trucks-kenya',
   'self-loader-knuckle-crane-mounting-on-hino-500-kenya', 'sinotruk-h3-10-ton-body-price-nairobi', 'tata-lpt-1216-body-dimensions-kenya', 'truck-side-underrun-protection-bars-kenya',
-  'ud-quester-cwe-body-dimensions-kenya', 'volvo-fmx-rock-dump-body-kenya', 'wing-body-truck-builders-kenya']);
+  'ud-quester-cwe-body-dimensions-kenya', 'volvo-fmx-rock-dump-body-kenya', 'wing-body-truck-builders-kenya',
+  // Truck painting & branding
+  'fleet-branding-and-spray-painting-for-isuzu-npr-kenya', 'isuzu-frr-body-refurbishment-and-painting-kenya', 'lorry-spray-painting-in-nairobi',
+  'truck-fleet-branding-and-painting-kenya', 'kupiga-rangi-isuzu-frr-nairobi', 'kupiga-rangi-lorry-nairobi']);
 const heroOf = (p, sm = false) => GIMG(FAB_TOPICS.has(p.topic) || FAB_SLUGS.has(p.slug) ? FAB_HEROES[hashOf(p.slug) % FAB_HEROES.length] : TOPIC_IMG[p.topic] || 'car-mechanic-garage-nairobi', sm);
 // Which order-form option a guide opens with
 const FORM_FOR = { 'Accident repair & bodywork': 'accident', 'Hybrid cars': 'hybrid', 'Diagnostics & auto electrical': 'diagnostics', 'Car service & maintenance': 'service', 'Engine, gearbox & mechanical repair': 'repair', 'Garages & workshops': 'repair' };

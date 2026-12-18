@@ -31,7 +31,7 @@ const MAKES = ['Toyota', 'Land Rover', 'Mercedes-Benz', 'BMW', 'Audi', 'Porsche'
 const GIMG = (name, sm) => `/assets/img/garage/${name}${sm ? '-sm' : ''}.webp`;
 const BRAND_IMG = { 'land-rover-range-rover-sport': 'range-rover', 'mercedes-benz-g-class': 'mercedes-benz', 'bmw-x5': 'bmw', 'audi-q7': 'audi', 'porsche-cayenne': 'porsche', 'toyota-land-cruiser-prado': 'toyota' };
 const brandImg = (carSlug) => GIMG(`${BRAND_IMG[carSlug]}-specialist-garage-nairobi`);
-const FAB_HEROES = ['elisa-fabrication-commercial-solutions', 'elisa-fabrication-fleet-showcase', 'elisa-fabrication-vehicle-showcase', 'truck-body-fabrication-nairobi', 'lorry-dropside-body-fabrication-nairobi'];
+const FAB_HEROES = ['elisa-fabrication-commercial-solutions', 'elisa-fabrication-fleet-showcase', 'elisa-fabrication-vehicle-showcase'];
 const FAB_TOPICS = new Set(['Tipper bodies', 'Water bowsers & tankers', 'Exhauster & vacuum tanks', 'Box bodies & containers', 'Cattle, dropside & flatbed bodies', 'Bus, van & special bodies', 'Truck body fabrication']);
 const TOPIC_IMG = { 'Accident repair & bodywork': 'accident-car-repair-nairobi', 'Hybrid cars': 'hybrid-car-service-nairobi', 'Diagnostics & auto electrical': 'car-diagnostics-nairobi',
   'Engine, gearbox & mechanical repair': 'car-engine-repair-nairobi', 'Car service & maintenance': 'car-service-oil-check-nairobi', 'Garages & workshops': 'car-mechanic-garage-nairobi' };

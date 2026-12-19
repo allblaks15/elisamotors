@@ -1,3 +1,4 @@
+import { TRUCK_REPAIR } from './services-trucks.js';
 // Keyword pages: every keyword in src/data/keywords.json that has no hand-written post gets a short,
 // conversion-focused page in the blog template (title, intro, what we do, price pointer, booking steps, FAQs).
 // Brand and mechanic searches are category 109 in the keyword list.
@@ -56,6 +57,7 @@ export const placeOf = (kw) => {
 // Which dedicated service page (with full prices) each kind of search should point to
 const PRICE_PAGE = [
   [/^(?!.*\b(tipper|truck|lorry|isuzu|pto|ac|car|cars)\b).*(heavy machinery|heavy equipment|construction machinery|plant machinery|excavator|backhoe|jcb|wheel loader|bulldozer|grader|forklift|undercarriage|caterpillar|komatsu|hitachi|generator|industrial compressor|factory machine|hydraulic pump repair nairobi|hydraulic system repair heavy|crane repair|mobile crane|road roller|vibratory roller|compactor repair|skid steer|bobcat|telehandler|tractor repair|farm tractor|tractor service|final drive|swing motor|travel motor|hydraulic control valve|hydraulic hose|crusher|quarry machine|plant hire|generator service|perkins generator|cummins generator|fg wilson|forklift repair|heavy machinery)/, '/blog/heavy-machinery-repair-nairobi/', 'heavy machinery repair prices'],
+  [TRUCK_REPAIR, '/blog/truck-repair-nairobi/', 'truck repair prices'],
   [/tint/, '/blog/car-window-tinting-nairobi/', 'window tinting prices'],
   [/wrap/, '/blog/car-wrapping-nairobi/', 'car wrapping prices'],
   [/respray|spray|paint/, '/blog/car-spray-painting-nairobi/', 'spray painting prices'],
@@ -92,6 +94,11 @@ export function keywordPost(k, h, date) {
     offer = ['Diagnosis and troubleshooting', 'Engine overhauls and rebuilds', 'Hydraulic pumps, valves and cylinders', 'Transmission and powertrain repairs', 'Electrical and ECU diagnostics', 'Routine service and preventive maintenance'];
     why = ['Diagnosis before parts are replaced', 'Engine, hydraulic and electrical repairs in one team', 'Genuine and quality aftermarket parts', 'CAT, Komatsu, Hyundai, Volvo, JCB, Hitachi, Doosan and SANY'];
     faq = [['Which machines do you repair?', 'Excavators, backhoes, wheel loaders, bulldozers, graders, forklifts, cranes, compressors, generators and factory machines.'], ['Can you repair on site?', 'Call us with the machine and location; we advise whether it can be done on site.'], ['How do I get a quote?', `Send the machine model, hours, fault and photos to ${site.phone} on WhatsApp.`]];
+  } else if (k.cat === 111 || TRUCK_REPAIR.test(kw)) {
+    intro = `Need <b>${kw}</b>? Elisa Motors repairs and services trucks, lorries, buses and trailers in Nairobi: engines, gearboxes, clutches, air brakes, suspension, differentials and electrics on Isuzu, Fuso, Hino, Mercedes-Benz, Scania, MAN, FAW, HOWO, UD and Tata. We diagnose first and quote in writing, so your truck is back on the road fast.`;
+    offer = ['Road test and ECU diagnostics', 'Engine, injector and turbo repairs', 'Gearbox, clutch and differential repairs', 'Air brakes, suspension and leaf springs', 'Scheduled truck and fleet servicing', `More: ${a('/blog/truck-repair-nairobi/', 'truck repair in Nairobi')}`];
+    why = ['Diagnosis before parts are replaced', 'Mechanical, electrical and body work in one workshop', 'Genuine and quality aftermarket parts', 'WhatsApp photos and updates'];
+    faq = [['Which trucks do you repair?', 'Isuzu, Fuso, Hino, Mercedes-Benz, Scania, MAN, FAW, HOWO, UD and Tata trucks, plus buses and trailers.'], ['How long will my truck be off the road?', 'Services take a day; most repairs one to five days.'], ['How do I get a quote?', `Send the truck model, mileage and fault to ${site.phone} on WhatsApp.`]];
   } else if (brand) {
     const [, name, page, jobs] = brand;
     intro = `Looking for <b>${kw}</b>? Elisa Motors Garage services and repairs ${name} vehicles with the right scan tools and genuine or OEM-grade parts. We handle ${jobs}, and we give you a written quote before any work starts.`;

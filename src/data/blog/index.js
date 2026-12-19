@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { SERVICE_GROUPS, RICH, richHtml } from '../services.js';
 import { keywordPost, COMPETITOR } from '../keyword-pages.js';
+import { TRUCK_REPAIR } from '../services-trucks.js';
 
 const REDIRECTED = new Set(Object.keys(JSON.parse(readFileSync(join(import.meta.dirname, '..', 'blog-redirects.json'), 'utf8'))));
 
@@ -24,6 +25,7 @@ export const PHONE_TITLE = '0725310112';
 // Topic groups (first match wins), with the line used in each post's meta description and on /blog/
 export const TOPICS = [
   ['Heavy machinery', /^(?!.*\b(tipper|truck|lorry|isuzu|fuso|hino|pto|ac|car|cars)\b).*(heavy machinery|heavy equipment|construction machinery|plant machinery|excavator|backhoe|jcb|wheel loader|bulldozer|motor grader|forklift|undercarriage|caterpillar|komatsu|hitachi|generator repair|compressor repair|factory machine|hydraulic system repair heavy|hydraulic pump repair nairobi|hydraulic cylinder repair nairobi|hydraulic pump repair|crane repair|mobile crane|road roller|vibratory roller|compactor repair|skid steer|bobcat|telehandler|tractor repair|farm tractor|tractor service|final drive|swing motor|travel motor|hydraulic control valve|hydraulic hose|crusher|quarry machine|plant hire|generator service|perkins generator|cummins generator|fg wilson|forklift repair|heavy machinery)/, 'Heavy machinery repair and maintenance for excavators, loaders, bulldozers, graders, forklifts, generators and factory machines'],
+  ['Truck repair', TRUCK_REPAIR, 'Truck, lorry, bus and trailer repair: engines, gearboxes, clutches, air brakes, suspension, diagnostics and servicing'],
   ['Tipper bodies', /tipper/, 'Tipper body design, steel thickness, hydraulics and NTSA-compliant builds for Isuzu, Hino, FAW and other trucks'],
   ['Water bowsers & tankers', /bowser|tanker|water tank|fuel tank|milk tank/, 'Water bowser and tanker fabrication, covering tank capacity, chassis choice, baffles, pumps and compliance'],
   ['Exhauster & vacuum tanks', /exhauster|vacuum|sewage|septic/, 'Exhauster and vacuum tank builds on truck chassis, covering tank size, pump, valves and compliance'],

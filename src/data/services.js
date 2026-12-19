@@ -5,6 +5,7 @@
 
 import { RICH_GARAGE } from './services-garage.js';
 import { RICH_HEAVY, HEAVY_STEPS, HEAVY_WHY } from './services-heavy.js';
+import { RICH_TRUCK, TRUCK_STEPS, TRUCK_WHY } from './services-trucks.js';
 
 export const SERVICE_GROUPS = [
   { id: 'fabrication', name: 'Body Fabrication', hub: '/services/fabrication/',
@@ -43,6 +44,13 @@ export const SERVICE_GROUPS = [
       ['brake-system-repair-nairobi', 'Brake repair'], ['car-ac-repair-nairobi', 'Car AC repair'], ['car-diagnostics-nairobi', 'Car diagnostics'],
       ['full-car-service-nairobi', 'Full car service'], ['exhaust-repair-nairobi', 'Exhaust repair'],
     ] },
+  { id: 'trucks', name: 'Truck Repair', hub: '/services/trucks/',
+    tags: /truck|lorry|trailer|prime mover|canter|fuso|hino|scania|actros|howo|sinotruk|shacman|faw|isuzu|bus|matatu|commercial vehicle/,
+    pages: [['truck-repair-nairobi', 'Truck repair'], ['truck-mechanic-nairobi', 'Truck mechanic'], ['truck-garage-nairobi', 'Truck garage'], ['truck-service-nairobi', 'Truck service'],
+      ['truck-engine-overhaul-kenya', 'Engine overhaul'], ['truck-gearbox-repair-nairobi', 'Gearbox repair'], ['truck-clutch-repair-nairobi', 'Clutch repair'], ['truck-brake-repair-nairobi', 'Air brake repair'],
+      ['truck-suspension-repair-nairobi', 'Suspension & leaf springs'], ['truck-differential-repair-kenya', 'Differential repair'], ['truck-diagnostics-nairobi', 'Truck diagnostics'], ['truck-electrical-repair-nairobi', 'Truck electrical'],
+      ['isuzu-truck-repair-nairobi', 'Isuzu trucks'], ['canter-repair-mechanic-nairobi', 'Canter repair'], ['howo-truck-repair-kenya', 'HOWO trucks'], ['trailer-repair-nairobi', 'Trailer repair'],
+      ['bus-repair-garages-in-nairobi', 'Bus repair'], ['truck-fleet-maintenance-kenya', 'Fleet maintenance']] },
   { id: 'heavy', name: 'Heavy Machinery', hub: '/services/heavy/',
     tags: /heavy machinery|heavy equipment|construction machinery|plant machinery|excavator|backhoe|jcb|loader|bulldozer|grader|forklift|undercarriage|caterpillar|komatsu|hitachi|generator|compressor|factory machine|hydraulic|crane repair|mobile crane|road roller|vibratory roller|compactor repair|skid steer|bobcat|telehandler|tractor repair|farm tractor|tractor service|final drive|swing motor|travel motor|crusher|quarry machine|plant hire/,
     pages: [['heavy-machinery-repair-nairobi', 'Heavy machinery repair'], ['excavator-repair-nairobi', 'Excavator repair'], ['backhoe-loader-repair-nairobi', 'Backhoe loader repair'],
@@ -107,6 +115,7 @@ const STEPS = {
 STEPS.towns = STEPS.fabrication;
 STEPS.brands = STEPS.repair;
 STEPS.heavy = HEAVY_STEPS;
+STEPS.trucks = TRUCK_STEPS;
 STEPS.garages = STEPS.repair;
 
 const WHY = {
@@ -119,6 +128,7 @@ const WHY = {
 WHY.towns = WHY.fabrication;
 WHY.brands = WHY.repair;
 WHY.heavy = HEAVY_WHY;
+WHY.trucks = TRUCK_WHY;
 WHY.garages = WHY.repair;
 
 const TOWNS = 'Nairobi, Mombasa, Nakuru, Eldoret, Kisumu, Thika, Machakos, Nyeri, Meru, Kitengela, Athi River, Ruiru, Naivasha, Nanyuki, Kericho, Kisii, Kakamega, Bungoma, Malindi, Voi and Garissa';
@@ -524,7 +534,7 @@ export const RICH = {
   },
 };
 
-Object.assign(RICH, RICH_GARAGE, RICH_HEAVY);
+Object.assign(RICH, RICH_GARAGE, RICH_HEAVY, RICH_TRUCK);
 
 // ------------------------------------------------------------------ renderer
 export const groupOf = (slug) => SERVICE_GROUPS.find((g) => g.pages.some(([s]) => s === slug));

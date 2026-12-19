@@ -7,8 +7,9 @@ import { site } from './config.js';
 import { addKeywordTags } from './keyword-tags.js';
 import { buildGarage } from './garage.js';
 import { requestFormHtml } from './request-form.js';
-import { blogPosts, TOPICS } from './data/blog/index.js';
+import { blogPosts, TOPICS, PHONE_TITLE } from './data/blog/index.js';
 import { SERVICE_GROUPS } from './data/services.js';
+import { brandOf, placeOf } from './data/keyword-pages.js';
 
 const SRC = import.meta.dirname;
 const OUT = join(SRC, '..', 'dist');
@@ -84,11 +85,32 @@ const I = {
 // ---------------------------------------------------------------- layout
 const sitemap = [];
 const navLinks = [['/garage/', 'Garage'], ['/garage/body-fabrication/', 'Body Fabrication'], ['/garage/accident-repair/', 'Accident Repair'], ['/blog/', 'Guides'], ['/contact/', 'Contact']];
-// Grouped services menu (desktop mega menu, mobile accordion, footer)
-const svcLink = ([s, label]) => `<a href="/blog/${s}/">${esc(label)}</a>`;
+// Every guide belongs to one services group; each group has a hub page (/services/<id>/) listing all its pages
+const isFabPost = (p) => FAB_TOPICS.has(p.topic) || FAB_SLUGS.has(p.slug);
+const PAINT = /paint|spray|respray|rangi|wrap|branding|tint|sandblast/;
+const MODIFY = /modif|conversion|body kit|ceramic|detailing|tail lift|crane|alloy|rims|headlight|upholster|camera|tuning|car wash|lift kit|ppf/;
+function groupIdOf(p) {
+  const k = p.keyword.toLowerCase();
+  const own = SERVICE_GROUPS.find((g) => g.pages.some(([s]) => s === p.slug));
+  if (own) return own.id;
+  if (isFabPost(p)) return /\b(in|along)\s+(?!kenya\b)[a-z]/.test(k) && /body build|fabricat/.test(k) ? 'towns' : 'fabrication';
+  if (PAINT.test(k)) return 'painting';
+  if (p.topic === 'Accident repair & bodywork') return 'accident';
+  if (MODIFY.test(k)) return 'modification';
+  if (/\b(truck|trucks|lorry|trailer|axle|chassis|tipper|mixer|crane|fifth wheel|wet kit|tanker|bowser|body|bodies|payload|wheelbase)\b/.test(k)) return 'fabrication';
+  if (brandOf(k)) return 'brands';
+  if (placeOf(k) || p.topic === 'Garages & workshops') return 'garages';
+  return 'repair';
+}
+const groupPosts = Object.fromEntries(SERVICE_GROUPS.map((g) => [g.id, []]));
+for (const p of posts) groupPosts[groupIdOf(p)].push(p);
+for (const g of SERVICE_GROUPS) groupPosts[g.id].sort((a, b) => a.h1.localeCompare(b.h1));
+const featured = (g) => [...g.pages.map(([s, l]) => [`/blog/${s}/`, l]), ...(g.links || [])];
+const link = ([h, l]) => `<a href="${h}">${esc(l)}</a>`;
+const allLink = (g) => `<a class="mega-all" href="${g.hub}">All ${groupPosts[g.id].length} ${esc(g.name.toLowerCase())} pages →</a>`;
 const megaMenu = `<div class="mega"><button class="mega-btn" type="button" aria-expanded="false" aria-haspopup="true">Services <span aria-hidden="true">▾</span></button>
-  <div class="mega-panel">${SERVICE_GROUPS.map((g) => `<div class="mega-col"><a class="mega-h" href="${g.hub}">${esc(g.name)}</a>${g.pages.map(svcLink).join('')}</div>`).join('')}</div></div>`;
-const drawerServices = SERVICE_GROUPS.map((g) => `<details class="drawer-group"><summary>${esc(g.name)}</summary>${g.pages.map(svcLink).join('')}</details>`).join('');
+  <div class="mega-panel">${SERVICE_GROUPS.map((g) => `<div class="mega-col"><a class="mega-h" href="${g.hub}">${esc(g.name)}</a>${featured(g).slice(0, 6).map(link).join('')}${allLink(g)}</div>`).join('')}</div></div>`;
+const drawerServices = SERVICE_GROUPS.map((g) => `<details class="drawer-group"><summary>${esc(g.name)}</summary>${featured(g).slice(0, 8).map(link).join('')}${allLink(g)}</details>`).join('');
 const BUILD = Date.now().toString(36);
 const business = {
   '@context': 'https://schema.org', '@type': ['AutoRepair', 'LocalBusiness'], '@id': abs('/#business'), name: site.name, alternateName: gName, url: site.url,
@@ -161,7 +183,7 @@ ${noindex ? '' : '<!--KW_TAGS-->'}
     <div><h4>Specialists</h4><ul><li><a href="/garage/range-rover-specialist/">Range Rover &amp; Land Rover</a></li><li><a href="/garage/mercedes-benz-specialist/">Mercedes-Benz</a></li><li><a href="/garage/bmw-specialist/">BMW</a></li><li><a href="/garage/audi-specialist/">Audi</a></li><li><a href="/garage/porsche-specialist/">Porsche</a></li><li><a href="/garage/toyota-specialist/">Toyota</a></li></ul></div>
     <div><h4>Elisa Motors</h4><ul><li><a href="/blog/">Guides</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/credits/">Image credits</a></li><li><a href="/sitemap/">Sitemap</a></li></ul></div>
   </div>
-  <div class="foot-services">${SERVICE_GROUPS.map((g) => `<div><h4>${esc(g.name)}</h4><ul>${g.pages.map((x) => `<li>${svcLink(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+  <div class="foot-services">${SERVICE_GROUPS.map((g) => `<div><h4><a href="${g.hub}">${esc(g.name)}</a></h4><ul>${featured(g).slice(0, 6).map((x) => `<li>${link(x)}</li>`).join('')}<li>${allLink(g)}</li></ul></div>`).join('')}</div>
   <div class="foot-legal"><span>© ${YEAR} ${site.name}. All rights reserved.</span><span>Quotes are confirmed in writing after we inspect your vehicle.</span></div>
 </div></footer>
 ${bar === 'global' ? `<div class="action-bar global"><a class="btn btn-primary" href="${barHref}">${I.car} ${barText}</a></div>` : ''}
@@ -343,6 +365,33 @@ for (const p of posts) {
     author: { '@type': 'Organization', name: site.name, url: site.url }, publisher: { '@id': abs('/#business') }, mainEntityOfPage: abs(path), areaServed: { '@type': 'Country', name: 'Kenya' } };
   add(path, layout({ path, title: p.title, description: p.description, body, image: hero, preload: hero, priority: 0.7,
     images: [{ loc: abs(hero), title: p.h1, caption: p.keyword }], jsonld: [cr.ld, article, faqLd(p.faq)] }));
+}
+
+// Services hub pages: every page in the group, A to Z
+const HUB_LEAD = {
+  fabrication: 'Truck, lorry, van and pickup bodies designed, fabricated and repaired in Nairobi for customers across Kenya.',
+  painting: 'Car spray painting, full resprays, lorry painting, fleet branding, wrapping and window tinting.',
+  accident: 'Accident repair, panel beating, dent removal, bumpers and chassis straightening for cars and trucks, insurance or cash.',
+  modification: 'Body kits, ceramic coating, detailing, vehicle conversions, tail lifts, rims and headlights.',
+  repair: 'Engine, gearbox, suspension, brakes, AC, diagnostics, auto electrical and servicing by trusted mechanics.',
+  brands: 'Specialist servicing and repairs for Range Rover, Mercedes-Benz, BMW, Audi, Porsche, Toyota, Subaru, Mazda and more.',
+  garages: 'A trusted car garage and mechanics in Nairobi, serving drivers from every estate, road and nearby town.',
+  towns: 'Truck body builders serving Nairobi, Mombasa, Nakuru, Eldoret, Kisumu, Thika and towns across Kenya.',
+};
+for (const g of SERVICE_GROUPS) {
+  const path = g.hub;
+  const list = groupPosts[g.id];
+  const cr = crumbs([['Home', '/'], [g.name, path]]);
+  const body = `<div class="wrap">${cr.html}
+<header class="page-head"><span class="eyebrow" style="color:var(--accent)">${esc(gName)}</span><h1>${esc(g.name)} in Nairobi &amp; Kenya</h1><p>${HUB_LEAD[g.id]} Call <a href="tel:${site.phone.replace(/\s/g, '')}">${site.phone}</a> or WhatsApp for a free quote.</p>
+<div class="hero-ctas"><a class="btn btn-primary" href="/garage/book/">Book or get a quote</a><a class="btn btn-wa" href="${waLink(`Hi, I would like a quote for ${g.name.toLowerCase()}.`)}" target="_blank" rel="noopener">${I.wa} WhatsApp us</a></div></header>
+${featured(g).length ? `<h2>Most popular</h2><div class="chips" style="margin-bottom:18px">${featured(g).map(([h, l]) => `<a class="chip" href="${h}">${esc(l)}</a>`).join('')}</div>` : ''}
+<h2>All ${esc(g.name.toLowerCase())} pages (${list.length})</h2>
+<ul class="sitemap-list blog-links">${list.map((p) => `<li><a href="/blog/${p.slug}/">${esc(p.h1)}</a></li>`).join('')}</ul>
+<h2>Other services</h2><div class="chips" style="margin-bottom:32px">${SERVICE_GROUPS.filter((x) => x !== g).map((x) => `<a class="chip" href="${x.hub}">${esc(x.name)}</a>`).join('')}</div>
+</div>${ctaBand()}`;
+  const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/blog/${p.slug}/`), name: p.h1 })) };
+  add(path, layout({ path, title: `${g.name} in Nairobi & Kenya | ${PHONE_TITLE}`, description: [`${g.name}: ${HUB_LEAD[g.id]} Call ${PHONE_TITLE}.`, `${g.name}: ${HUB_LEAD[g.id]}`].find((d) => d.length <= 160) || HUB_LEAD[g.id], body, jsonld: [cr.ld, itemList], priority: 0.9 }));
 }
 
 // Simple content pages

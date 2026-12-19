@@ -8,6 +8,9 @@ import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { SERVICE_GROUPS, RICH, richHtml } from '../services.js';
+import { keywordPost, COMPETITOR } from '../keyword-pages.js';
+
+const REDIRECTED = new Set(Object.keys(JSON.parse(readFileSync(join(import.meta.dirname, '..', 'blog-redirects.json'), 'utf8'))));
 
 const KEYWORDS = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'keywords.json'), 'utf8'));
 
@@ -66,6 +69,17 @@ export function blogPosts({ site, YEAR }) {
     cta: (title, text, waText) => `<div class="note post-cta"><b>${title}</b> ${text} <a href="#order">Use the order form</a>, call ${h.telA()} or WhatsApp ${h.waA(waText || `Hi ${site.name}, ${title}`)}.</div>`,
   };
   const posts = POSTS.map((fn) => normalise(fn(h)));
+  // Every keyword in the keyword list without its own post gets a short keyword page
+  const haveKw = new Set(posts.map((p) => p.keyword.trim().toLowerCase()));
+  const haveSlug = new Set(posts.map((p) => p.slug));
+  for (const k of KEYWORDS) {
+    const kw = k.kw.trim().toLowerCase();
+    if (haveKw.has(kw) || COMPETITOR.test(kw)) continue;
+    const p = keywordPost(k, h, SERVICE_UPDATED);
+    if (haveSlug.has(p.slug) || REDIRECTED.has(p.slug)) continue;
+    haveKw.add(kw); haveSlug.add(p.slug);
+    posts.push(normalise(p));
+  }
   const seen = new Set();
   for (const p of posts) {
     if (seen.has(p.slug)) throw new Error(`Blog: duplicate slug ${p.slug}`);

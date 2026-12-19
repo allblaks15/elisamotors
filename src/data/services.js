@@ -4,7 +4,7 @@
 // Prices are indicative market ranges in Kenya; every job is quoted in writing after inspection.
 
 export const SERVICE_GROUPS = [
-  { id: 'fabrication', name: 'Body Fabrication', hub: '/garage/body-fabrication/',
+  { id: 'fabrication', name: 'Body Fabrication', hub: '/services/fabrication/',
     tags: /fabricat|body build|truck bod|lorry bod|tipper|bowser|tanker|exhauster|dropside|flatbed|box body|container|cattle|trailer|canopy|refrigerat|insulat|matatu|bus body|ambulance|freezer|curtain/,
     pages: [
       ['truck-body-builders-in-kenya', 'Truck body builders'], ['tipper-body-fabrication-nairobi', 'Tipper bodies'], ['water-bowser-fabrication-in-kenya', 'Water bowsers'],
@@ -13,34 +13,40 @@ export const SERVICE_GROUPS = [
       ['trailer-manufacturers-in-kenya', 'Trailers'], ['matatu-body-builders-in-nairobi', 'Bus & matatu bodies'], ['pickup-canopy-and-body-builders-kenya', 'Pickup canopies'],
       ['ambulance-body-builders-in-kenya', 'Ambulance conversions'],
     ] },
-  { id: 'painting', name: 'Painting & Branding', hub: '/garage/accident-repair/',
+  { id: 'painting', name: 'Painting & Branding', hub: '/services/painting/',
     tags: /paint|spray|respray|rangi|wrap|brand|tint|sandblast/,
     pages: [
       ['car-spray-painting-nairobi', 'Car spray painting'], ['full-car-respray-nairobi', 'Full car respray'], ['lorry-spray-painting-in-nairobi', 'Lorry & truck painting'],
       ['truck-fleet-branding-and-painting-kenya', 'Fleet branding'], ['car-wrapping-nairobi', 'Car wrapping'], ['car-window-tinting-nairobi', 'Window tinting'],
     ] },
-  { id: 'accident', name: 'Accident Repair & Bodywork', hub: '/garage/accident-repair/',
+  { id: 'accident', name: 'Accident Repair & Bodywork', hub: '/services/accident/',
     tags: /accident|panel|dent|bumper|chassis straight|scratch|body repair|underrun/,
     pages: [
       ['accident-repair-garage-nairobi', 'Accident repair'], ['panel-beating-and-spray-painting-nairobi', 'Panel beating'], ['paintless-dent-repair-nairobi', 'Paintless dent repair'],
       ['bumper-repair-nairobi', 'Bumper repair'], ['chassis-straightening-nairobi', 'Chassis straightening'], ['car-scratch-removal-nairobi', 'Scratch removal'],
       ['accident-damaged-truck-body-repair-kenya', 'Truck body accident repair'], ['truck-chassis-straightening-nairobi', 'Truck chassis straightening'],
     ] },
-  { id: 'modification', name: 'Modification & Accessories', hub: '/garage/',
+  { id: 'modification', name: 'Modification & Accessories', hub: '/services/modification/',
     tags: /modif|conversion|body kit|ceramic|detail|tail lift|crane|alloy|rims|headlight|upholster|reverse camera|wrap|tint|canopy/,
     pages: [
       ['custom-body-kits-nairobi', 'Custom body kits'], ['ceramic-coating-nairobi', 'Ceramic coating'], ['car-detailing-nairobi', 'Car detailing'],
       ['truck-body-conversion-companies-kenya', 'Vehicle body conversions'], ['hydraulic-tail-lift-installation-nairobi', 'Tail lift installation'],
       ['alloy-wheel-refurbishment-nairobi', 'Alloy wheel refurbishment'], ['headlight-restoration-nairobi', 'Headlight restoration'],
     ] },
-  { id: 'repair', name: 'Car Repair & Servicing', hub: '/garage/car-repair/',
+  { id: 'repair', name: 'Car Repair & Servicing', hub: '/services/repair/',
     tags: /engine|gearbox|transmission|suspension|brake|air condition|\bac\b|diagnos|servic|exhaust|overhaul|clutch|mechanic/,
     pages: [
       ['engine-overhaul-nairobi', 'Engine overhaul'], ['automatic-gearbox-repair-nairobi', 'Gearbox repair'], ['suspension-repair-nairobi', 'Suspension repair'],
       ['brake-system-repair-nairobi', 'Brake repair'], ['car-ac-repair-nairobi', 'Car AC repair'], ['car-diagnostics-nairobi', 'Car diagnostics'],
       ['full-car-service-nairobi', 'Full car service'], ['exhaust-repair-nairobi', 'Exhaust repair'],
     ] },
-  { id: 'towns', name: 'Body Builders by Town', hub: '/garage/body-fabrication/',
+  { id: 'brands', name: 'Brand Specialists', hub: '/services/brands/', tags: /./, pages: [],
+    links: [['/garage/range-rover-specialist/', 'Range Rover & Land Rover'], ['/garage/mercedes-benz-specialist/', 'Mercedes-Benz'], ['/garage/bmw-specialist/', 'BMW'],
+      ['/garage/audi-specialist/', 'Audi'], ['/garage/porsche-specialist/', 'Porsche'], ['/garage/toyota-specialist/', 'Toyota'], ['/blog/subaru-garage-in-nairobi/', 'Subaru'], ['/blog/volkswagen-garage-in-nairobi/', 'Volkswagen']] },
+  { id: 'garages', name: 'Garages & Mechanics', hub: '/services/garages/', tags: /./, pages: [],
+    links: [['/garage/', 'Car garage in Nairobi'], ['/blog/mechanics-in-nairobi/', 'Mechanics in Nairobi'], ['/blog/mechanic-in-kenya/', 'Mechanic in Kenya'], ['/blog/car-repair-in-nairobi/', 'Car repair in Nairobi'],
+      ['/blog/mobile-mechanic-nairobi/', 'Mobile mechanic'], ['/blog/truck-garage-nairobi/', 'Truck garage'], ['/blog/car-garage-in-westlands-nairobi/', 'Westlands'], ['/blog/car-garage-along-mombasa-road/', 'Mombasa Road']] },
+  { id: 'towns', name: 'Body Builders by Town', hub: '/services/towns/',
     tags: /body builders in|body builders along|body fabrication in|fabricators in/,
     pages: [
       ['truck-body-builders-in-nairobi', 'Nairobi'], ['truck-body-builders-in-mombasa', 'Mombasa'], ['truck-body-builders-in-nakuru', 'Nakuru'],

@@ -475,3 +475,12 @@ nav.main .mega-panel a.mega-h { font-weight: 800; font-size: .8rem; text-transfo
   .mega::after { display: none; }
 }
 .mega-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -18px; height: 18px; }
+/* 8 service groups: 4 columns x 2 rows */
+.mega-panel { grid-template-columns: repeat(4, 1fr); row-gap: 22px; max-height: calc(100vh - 120px); overflow-y: auto; }
+nav.main .mega-panel a.mega-all { font-weight: 700; color: var(--accent); font-size: .84rem; margin-top: 2px; }
+.drawer-panel .drawer-group a.mega-all { color: var(--accent); font-weight: 700; }
+.foot-services { grid-template-columns: 1fr 1fr; }
+@media (min-width: 640px) { .foot-services { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 960px) { .foot-services { grid-template-columns: repeat(4, 1fr); } }
+.foot-services h4 a { color: #fff; }
+.foot-services .mega-all { color: #ffb38a; font-weight: 600; }

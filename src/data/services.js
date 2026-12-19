@@ -3,6 +3,8 @@
 // what we do, indicative KSh prices, how we build/fix it, tips, FAQs, related services and keyword tags.
 // Prices are indicative market ranges in Kenya; every job is quoted in writing after inspection.
 
+import { RICH_GARAGE } from './services-garage.js';
+
 export const SERVICE_GROUPS = [
   { id: 'fabrication', name: 'Body Fabrication', hub: '/services/fabrication/',
     tags: /fabricat|body build|truck bod|lorry bod|tipper|bowser|tanker|exhauster|dropside|flatbed|box body|container|cattle|trailer|canopy|refrigerat|insulat|matatu|bus body|ambulance|freezer|curtain/,
@@ -40,10 +42,16 @@ export const SERVICE_GROUPS = [
       ['brake-system-repair-nairobi', 'Brake repair'], ['car-ac-repair-nairobi', 'Car AC repair'], ['car-diagnostics-nairobi', 'Car diagnostics'],
       ['full-car-service-nairobi', 'Full car service'], ['exhaust-repair-nairobi', 'Exhaust repair'],
     ] },
-  { id: 'brands', name: 'Brand Specialists', hub: '/services/brands/', tags: /./, pages: [],
+  { id: 'brands', name: 'Brand Specialists', hub: '/services/brands/', tags: /range rover|land rover|mercedes|bmw|audi|porsche|toyota|lexus|subaru|mazda|nissan|honda|volkswagen|\bvw\b|land cruiser|prado|isuzu|german|japanese|british|european/,
+    pages: [['range-rover-garage-in-nairobi', 'Range Rover'], ['mercedes-benz-garage-in-nairobi', 'Mercedes-Benz'], ['bmw-garage-in-nairobi', 'BMW'], ['audi-garage-in-nairobi', 'Audi'],
+      ['porsche-garage-in-nairobi', 'Porsche'], ['toyota-garage-in-nairobi', 'Toyota'], ['land-rover-garage-in-nairobi', 'Land Rover'], ['land-cruiser-garage-in-nairobi', 'Land Cruiser'],
+      ['lexus-garage-in-nairobi', 'Lexus'], ['subaru-garage-in-nairobi', 'Subaru'], ['mazda-garage-in-nairobi', 'Mazda'], ['nissan-garage-in-nairobi', 'Nissan'],
+      ['honda-garage-in-nairobi', 'Honda'], ['volkswagen-garage-in-nairobi', 'Volkswagen'], ['isuzu-garage-in-nairobi', 'Isuzu']],
     links: [['/garage/range-rover-specialist/', 'Range Rover & Land Rover'], ['/garage/mercedes-benz-specialist/', 'Mercedes-Benz'], ['/garage/bmw-specialist/', 'BMW'],
       ['/garage/audi-specialist/', 'Audi'], ['/garage/porsche-specialist/', 'Porsche'], ['/garage/toyota-specialist/', 'Toyota'], ['/blog/subaru-garage-in-nairobi/', 'Subaru'], ['/blog/volkswagen-garage-in-nairobi/', 'Volkswagen']] },
-  { id: 'garages', name: 'Garages & Mechanics', hub: '/services/garages/', tags: /./, pages: [],
+  { id: 'garages', name: 'Garages & Mechanics', hub: '/services/garages/', tags: /garage|mechanic|repair|workshop|auto|service cent/,
+    pages: [['best-car-garage-nairobi', 'Best car garage in Nairobi'], ['garages-in-nairobi', 'Garages in Nairobi'], ['mechanics-in-nairobi', 'Mechanics in Nairobi'], ['mechanic-in-kenya', 'Mechanic in Kenya'],
+      ['car-repair-in-nairobi', 'Car repair in Nairobi'], ['car-garage-near-me', 'Car garage near me'], ['car-repair-in-kenya', 'Car repair in Kenya'], ['garages-in-kenya', 'Garages in Kenya'], ['truck-garage-nairobi', 'Truck garage']],
     links: [['/garage/', 'Car garage in Nairobi'], ['/blog/mechanics-in-nairobi/', 'Mechanics in Nairobi'], ['/blog/mechanic-in-kenya/', 'Mechanic in Kenya'], ['/blog/car-repair-in-nairobi/', 'Car repair in Nairobi'],
       ['/blog/mobile-mechanic-nairobi/', 'Mobile mechanic'], ['/blog/truck-garage-nairobi/', 'Truck garage'], ['/blog/car-garage-in-westlands-nairobi/', 'Westlands'], ['/blog/car-garage-along-mombasa-road/', 'Mombasa Road']] },
   { id: 'towns', name: 'Body Builders by Town', hub: '/services/towns/',
@@ -88,6 +96,8 @@ const STEPS = {
   ],
 };
 STEPS.towns = STEPS.fabrication;
+STEPS.brands = STEPS.repair;
+STEPS.garages = STEPS.repair;
 
 const WHY = {
   fabrication: ['Built around your chassis, load and payload, not a one-size-fits-all body', 'Correct steel grades and thicknesses, with the specification written on the quote', 'Bodies built to NTSA requirements and the KS 372 body building standard', 'Branding, lights and accessories done in the same workshop', 'Repairs and modifications to existing bodies as well as new builds'],
@@ -97,6 +107,8 @@ const WHY = {
   repair: ['Computerised diagnostics before any part is replaced', 'Genuine or OEM-grade parts', 'Written quote before work starts', 'Specialists in Toyota, Mercedes-Benz, BMW, Audi, Range Rover and Porsche', 'WhatsApp updates while your car is with us'],
 };
 WHY.towns = WHY.fabrication;
+WHY.brands = WHY.repair;
+WHY.garages = WHY.repair;
 
 const TOWNS = 'Nairobi, Mombasa, Nakuru, Eldoret, Kisumu, Thika, Machakos, Nyeri, Meru, Kitengela, Athi River, Ruiru, Naivasha, Nanyuki, Kericho, Kisii, Kakamega, Bungoma, Malindi, Voi and Garissa';
 
@@ -500,6 +512,8 @@ export const RICH = {
     faq: [['Do you serve Thika?', 'Yes, plus Juja, Ruiru, Kenol and Murang\'a.'], ['What bodies are common in Thika?', 'Quarry tippers, dropsides and box bodies.'], ['How much is a tipper body?', 'About KSh 450,000 to 750,000 for an FRR or FSR.'], ['Can you repair my tipper?', 'Yes, floors, hydraulics and hinges.']],
   },
 };
+
+Object.assign(RICH, RICH_GARAGE);
 
 // ------------------------------------------------------------------ renderer
 export const groupOf = (slug) => SERVICE_GROUPS.find((g) => g.pages.some(([s]) => s === slug));

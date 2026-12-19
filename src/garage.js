@@ -17,11 +17,18 @@ export function buildGarage(h) {
   const BRANDS = ['Toyota', 'Subaru', 'Mazda', 'Nissan', 'Honda', 'Mitsubishi', 'Suzuki', 'Lexus', 'Mercedes-Benz', 'BMW', 'Audi', 'Volkswagen', 'Land Rover and Range Rover', 'Porsche', 'Volvo', 'Ford', 'Isuzu', 'Hyundai and Kia'];
 
   // Garage photos (Wikimedia Commons, credited on /credits/) live in assets/img/garage/
-  const IMG = { hero: 'car-mechanic-garage-nairobi', repair: 'car-engine-repair-nairobi', service: 'car-service-oil-check-nairobi', accident: 'accident-car-repair-nairobi',
+  const IMG = { hero: 'car-mechanic-garage-nairobi', repair: 'elisa-garage-services', service: 'elisa-car-care', accident: 'elisa-accident-repair',
     hybrid: 'hybrid-car-service-nairobi', diagnostics: 'car-diagnostics-nairobi', inspection: 'car-inspection-garage-nairobi',
     fabrication: 'truck-body-fabrication-nairobi', fabrication2: 'lorry-dropside-body-fabrication-nairobi' };
   const img = (slot, sm) => `/assets/img/garage/${IMG[slot]}${sm ? '-sm' : ''}.webp`;
-  const photo = (slot, alt) => `<figure class="garage-photo"><img src="${img(slot)}" alt="${esc(alt)}" title="${esc(alt)}" width="1200" height="800" loading="lazy"><figcaption>Representative photo. See <a href="/credits/">image credits</a>.</figcaption></figure>`;
+  // Elisa Motors posters get their own alt text and no stock-photo credit line
+  const POSTER_ALT = { 'elisa-garage-services': 'Elisa Motors complete car repair and garage services in Nairobi', 'elisa-car-care': 'Elisa Motors car painting, detailing, servicing and hybrid servicing',
+    'elisa-accident-repair': 'Elisa Motors accident repair and bodywork: before and after' };
+  const photo = (slot, alt) => {
+    const poster = POSTER_ALT[IMG[slot]];
+    const a = poster || alt;
+    return `<figure class="garage-photo"><img src="${img(slot)}" alt="${esc(a)}" title="${esc(a)}" width="1200" height="800" loading="lazy">${poster ? '' : '<figcaption>Representative photo. See <a href="/credits/">image credits</a>.</figcaption>'}</figure>`;
+  };
   const SERVICES = [
     { slug: 'accident-repair', form: 'accident', short: 'Accident repair', icon: '🚗', img: 'accident', blurb: 'Panel beating, spray painting and mechanical repairs after an accident. Insurance or cash.' },
     { slug: 'car-repair', form: 'repair', short: 'Repairs', icon: '⚙', img: 'repair', blurb: 'Engine, gearbox, suspension, steering, brakes, cooling and AC repairs.' },

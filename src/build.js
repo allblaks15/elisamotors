@@ -35,8 +35,9 @@ const BRAND_IMG = { 'land-rover-range-rover-sport': 'range-rover', 'mercedes-ben
 const brandImg = (carSlug) => GIMG(`${BRAND_IMG[carSlug]}-specialist-garage-nairobi`);
 const FAB_HEROES = ['elisa-fabrication-commercial-solutions', 'elisa-fabrication-fleet-showcase', 'elisa-fabrication-vehicle-showcase'];
 const FAB_TOPICS = new Set(['Tipper bodies', 'Water bowsers & tankers', 'Exhauster & vacuum tanks', 'Box bodies & containers', 'Cattle, dropside & flatbed bodies', 'Bus, van & special bodies', 'Truck body fabrication']);
-const TOPIC_IMG = { 'Accident repair & bodywork': 'accident-car-repair-nairobi', 'Hybrid cars': 'hybrid-car-service-nairobi', 'Diagnostics & auto electrical': 'car-diagnostics-nairobi',
-  'Engine, gearbox & mechanical repair': 'car-engine-repair-nairobi', 'Car service & maintenance': 'car-service-oil-check-nairobi', 'Garages & workshops': 'car-mechanic-garage-nairobi' };
+// Elisa Motors posters for accident, repair, service and garage guides; photos for hybrids and diagnostics
+const TOPIC_IMG = { 'Accident repair & bodywork': 'elisa-accident-repair', 'Hybrid cars': 'hybrid-car-service-nairobi', 'Diagnostics & auto electrical': 'car-diagnostics-nairobi',
+  'Engine, gearbox & mechanical repair': 'elisa-garage-services', 'Car service & maintenance': 'elisa-car-care', 'Garages & workshops': 'elisa-garage-services' };
 const hashOf = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 // Body fabrication guides filed under other topics: they also get the Elisa posters
 const FAB_SLUGS = new Set(['isuzu-dmax-utility-service-body-kenya', 'single-cab-utility-service-body-on-isuzu-dmax-nairobi', 'commercial-fleet-body-maintenance-contracts-nairobi',

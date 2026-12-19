@@ -20,6 +20,14 @@
   };
   const drawer = $('#drawer');
   $$('[data-open-drawer]').forEach((b) => b.addEventListener('click', () => { openLayer(drawer); b.setAttribute('aria-expanded', 'true'); }));
+  // Services mega menu: click/tap toggles, Escape or outside click closes
+  $$('.mega').forEach((m) => {
+    const btn = m.querySelector('.mega-btn');
+    const set = (o) => { m.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); set(!m.classList.contains('open')); });
+    document.addEventListener('click', (e) => { if (!m.contains(e.target)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  });
   $$('[data-close-drawer]').forEach((b) => b.addEventListener('click', () => { closeLayer(drawer); $('[data-open-drawer]')?.setAttribute('aria-expanded', 'false'); }));
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;

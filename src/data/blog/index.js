@@ -6,6 +6,10 @@
 import { readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { SERVICE_GROUPS, RICH, richHtml } from '../services.js';
+
+const KEYWORDS = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'keywords.json'), 'utf8'));
 
 // Every other .js file in this folder is a post; drop a new file in and it is published.
 const DIR = import.meta.dirname;
@@ -67,7 +71,41 @@ export function blogPosts({ site, YEAR }) {
     if (seen.has(p.slug)) throw new Error(`Blog: duplicate slug ${p.slug}`);
     seen.add(p.slug);
   }
+  enrichServicePages(posts, h, YEAR);
   return posts;
+}
+
+// Dedicated service pages (src/data/services.js): in-depth content, related services and keyword tags
+const SERVICE_UPDATED = '2026-12-19';
+const wordsOf = (s) => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !/^(kenya|nairobi|the|and|for|best|cost|price|prices|near|how|much)$/.test(w));
+function enrichServicePages(posts, h, YEAR) {
+  const bySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
+  const byKw = Object.fromEntries(posts.map((p) => [p.keyword.trim().toLowerCase(), p]));
+  for (const g of SERVICE_GROUPS) for (const [slug] of g.pages) {
+    if (!bySlug[slug]) throw new Error(`Service page ${slug} has no blog post`);
+    if (!RICH[slug]) throw new Error(`Service page ${slug} has no content`);
+  }
+  const towns = SERVICE_GROUPS.find((g) => g.id === 'towns');
+  for (const g of SERVICE_GROUPS) for (const [slug] of g.pages) {
+    const p = bySlug[slug];
+    const K = p.h1;
+    const related = [`<a href="${g.hub}">${g.name}</a>`, ...g.pages.filter(([s]) => s !== slug).map(([s, label]) => `<a href="/blog/${s}/">${label}</a>`)].join(' · ');
+    const townLinks = ['fabrication', 'towns'].includes(g.id) ? towns.pages.filter(([s]) => s !== slug).map(([s, label]) => `<a href="/blog/${s}/">truck body builders in ${label}</a>`).join(', ') : '';
+    // Keyword tags: searches from the keyword list in this group that have their own page, most similar first
+    const mine = new Set(wordsOf(p.keyword));
+    const searches = KEYWORDS.filter((k) => g.tags.test(k.kw) && byKw[k.kw.toLowerCase()] && byKw[k.kw.toLowerCase()] !== p)
+      .map((k) => ({ k, score: wordsOf(k.kw).filter((w) => mine.has(w)).length }))
+      .sort((a, b) => b.score - a.score || a.k.n - b.k.n).slice(0, 14)
+      .map(({ k }) => `<a class="chip kw-tag" href="/blog/${byKw[k.kw.toLowerCase()].slug}/">${properCase(k.kw)}</a>`).join('');
+    p.html = richHtml(slug, { K, telA: h.telA, waA: h.waA, site: h.site, year: YEAR, related, searches, townLinks });
+    p.faq = RICH[slug].faq;
+    p.updated = SERVICE_UPDATED;
+    p.service = g.id;
+    const t = `${K}: Prices & Free Quote | ${PHONE_TITLE}`;
+    if (t.length <= 68) p.title = t;
+    p.description = [`${K}: what we do, indicative KSh prices and free quotes from Elisa Motors, Nairobi. Call or WhatsApp ${PHONE_TITLE}.`, `${K}: indicative prices and free quotes from Elisa Motors. Call ${PHONE_TITLE}.`, `${K}. Free quote: call ${PHONE_TITLE}.`].find((d) => d.length <= 160);
+    p.excerpt = `${K}: what we do, indicative prices in Kenya, how we work and how to book with Elisa Motors.`;
+  }
 }
 
 // SEO normalisation applied to every post

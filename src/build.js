@@ -8,6 +8,7 @@ import { addKeywordTags } from './keyword-tags.js';
 import { buildGarage } from './garage.js';
 import { requestFormHtml } from './request-form.js';
 import { blogPosts, TOPICS } from './data/blog/index.js';
+import { SERVICE_GROUPS } from './data/services.js';
 
 const SRC = import.meta.dirname;
 const OUT = join(SRC, '..', 'dist');
@@ -82,7 +83,12 @@ const I = {
 
 // ---------------------------------------------------------------- layout
 const sitemap = [];
-const navLinks = [['/garage/', 'Garage'], ['/garage/car-repair/', 'Car Repair'], ['/garage/car-service/', 'Car Service'], ['/garage/accident-repair/', 'Accident Repair'], ['/garage/body-fabrication/', 'Body Fabrication'], ['/blog/', 'Guides']];
+const navLinks = [['/garage/', 'Garage'], ['/garage/body-fabrication/', 'Body Fabrication'], ['/garage/accident-repair/', 'Accident Repair'], ['/blog/', 'Guides'], ['/contact/', 'Contact']];
+// Grouped services menu (desktop mega menu, mobile accordion, footer)
+const svcLink = ([s, label]) => `<a href="/blog/${s}/">${esc(label)}</a>`;
+const megaMenu = `<div class="mega"><button class="mega-btn" type="button" aria-expanded="false" aria-haspopup="true">Services <span aria-hidden="true">▾</span></button>
+  <div class="mega-panel">${SERVICE_GROUPS.map((g) => `<div class="mega-col"><a class="mega-h" href="${g.hub}">${esc(g.name)}</a>${g.pages.map(svcLink).join('')}</div>`).join('')}</div></div>`;
+const drawerServices = SERVICE_GROUPS.map((g) => `<details class="drawer-group"><summary>${esc(g.name)}</summary>${g.pages.map(svcLink).join('')}</details>`).join('');
 const BUILD = Date.now().toString(36);
 const business = {
   '@context': 'https://schema.org', '@type': ['AutoRepair', 'LocalBusiness'], '@id': abs('/#business'), name: site.name, alternateName: gName, url: site.url,
@@ -128,14 +134,15 @@ ${ld}
 <div class="topbar"><div class="wrap"><span>Car repair · Garage services <span class="hide-sm">· Truck &amp; van body fabrication · Nairobi</span></span><span><a href="tel:${tel}">${site.phone}</a></span></div></div>
 <header class="site"><div class="wrap">
   <a class="logo" href="/" aria-label="${site.name} Garage and Body Fabrication, home">${I.logo}<span>${site.name}<small>Garage &amp; Body Fabrication</small></span></a>
-  <nav class="main" aria-label="Main">${navLinks.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}</nav>
+  <nav class="main" aria-label="Main">${megaMenu}${navLinks.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}</nav>
   <a class="btn btn-primary header-cta" href="/garage/book/">Book Now</a>
   <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-open-drawer>${I.menu}</button>
 </div></header>
 <div class="drawer" id="drawer" aria-hidden="true"><div class="drawer-bg" data-close-drawer></div><nav class="drawer-panel" aria-label="Mobile">
   <button class="icon-btn drawer-close" type="button" aria-label="Close menu" data-close-drawer>${I.close}</button>
   <a href="/">Home</a><a href="/garage/">Garage services</a><a href="/garage/book/">Book a service or repair</a>
-  <div class="label">Services</div><a href="/garage/car-repair/">Car repair</a><a href="/garage/car-service/">Car service</a><a href="/garage/accident-repair/">Accident repair</a><a href="/garage/car-diagnostics/">Diagnostics &amp; electrical</a><a href="/garage/hybrid-car-service/">Hybrid cars</a><a href="/garage/car-inspection/">Check-ups &amp; inspections</a><a href="/garage/body-fabrication/">Truck &amp; van body fabrication</a>
+  <div class="label">Our services</div>${drawerServices}
+  <div class="label">Garage</div><a href="/garage/car-repair/">Car repair</a><a href="/garage/car-service/">Car service</a><a href="/garage/accident-repair/">Accident repair</a><a href="/garage/car-diagnostics/">Diagnostics &amp; electrical</a><a href="/garage/hybrid-car-service/">Hybrid cars</a><a href="/garage/car-inspection/">Check-ups &amp; inspections</a><a href="/garage/body-fabrication/">Truck &amp; van body fabrication</a>
   <div class="label">Specialists</div><a href="/garage/range-rover-specialist/">Range Rover &amp; Land Rover</a><a href="/garage/mercedes-benz-specialist/">Mercedes-Benz</a><a href="/garage/bmw-specialist/">BMW</a><a href="/garage/audi-specialist/">Audi</a><a href="/garage/porsche-specialist/">Porsche</a><a href="/garage/toyota-specialist/">Toyota</a>
   <div class="label">Help</div><a href="/blog/">Guides</a><a href="/contact/">Contact us</a><a href="/about/">About Elisa Motors</a>
   <a class="btn btn-wa" href="${waGeneral}" target="_blank" rel="noopener" style="margin-top:14px">${I.wa} Chat on WhatsApp</a>
@@ -154,6 +161,7 @@ ${noindex ? '' : '<!--KW_TAGS-->'}
     <div><h4>Specialists</h4><ul><li><a href="/garage/range-rover-specialist/">Range Rover &amp; Land Rover</a></li><li><a href="/garage/mercedes-benz-specialist/">Mercedes-Benz</a></li><li><a href="/garage/bmw-specialist/">BMW</a></li><li><a href="/garage/audi-specialist/">Audi</a></li><li><a href="/garage/porsche-specialist/">Porsche</a></li><li><a href="/garage/toyota-specialist/">Toyota</a></li></ul></div>
     <div><h4>Elisa Motors</h4><ul><li><a href="/blog/">Guides</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/credits/">Image credits</a></li><li><a href="/sitemap/">Sitemap</a></li></ul></div>
   </div>
+  <div class="foot-services">${SERVICE_GROUPS.map((g) => `<div><h4>${esc(g.name)}</h4><ul>${g.pages.map((x) => `<li>${svcLink(x)}</li>`).join('')}</ul></div>`).join('')}</div>
   <div class="foot-legal"><span>© ${YEAR} ${site.name}. All rights reserved.</span><span>Quotes are confirmed in writing after we inspect your vehicle.</span></div>
 </div></footer>
 ${bar === 'global' ? `<div class="action-bar global"><a class="btn btn-primary" href="${barHref}">${I.car} ${barText}</a></div>` : ''}

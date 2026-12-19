@@ -55,7 +55,7 @@ export const placeOf = (kw) => {
 
 // Which dedicated service page (with full prices) each kind of search should point to
 const PRICE_PAGE = [
-  [/^(?!.*\b(tipper|truck|lorry|isuzu|pto|ac|car|cars)\b).*(heavy machinery|heavy equipment|construction machinery|plant machinery|excavator|backhoe|jcb|wheel loader|bulldozer|grader|forklift|undercarriage|caterpillar|komatsu|hitachi|generator|industrial compressor|factory machine|hydraulic pump repair nairobi|hydraulic system repair heavy)/, '/blog/heavy-machinery-repair-nairobi/', 'heavy machinery repair prices'],
+  [/^(?!.*\b(tipper|truck|lorry|isuzu|pto|ac|car|cars)\b).*(heavy machinery|heavy equipment|construction machinery|plant machinery|excavator|backhoe|jcb|wheel loader|bulldozer|grader|forklift|undercarriage|caterpillar|komatsu|hitachi|generator|industrial compressor|factory machine|hydraulic pump repair nairobi|hydraulic system repair heavy|crane repair|mobile crane|road roller|vibratory roller|compactor repair|skid steer|bobcat|telehandler|tractor repair|farm tractor|tractor service|final drive|swing motor|travel motor|hydraulic control valve|hydraulic hose|crusher|quarry machine|plant hire|generator service|perkins generator|cummins generator|fg wilson|forklift repair|heavy machinery)/, '/blog/heavy-machinery-repair-nairobi/', 'heavy machinery repair prices'],
   [/tint/, '/blog/car-window-tinting-nairobi/', 'window tinting prices'],
   [/wrap/, '/blog/car-wrapping-nairobi/', 'car wrapping prices'],
   [/respray|spray|paint/, '/blog/car-spray-painting-nairobi/', 'spray painting prices'],

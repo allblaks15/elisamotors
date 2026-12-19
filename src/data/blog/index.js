@@ -23,6 +23,7 @@ export const PHONE_TITLE = '0725310112';
 
 // Topic groups (first match wins), with the line used in each post's meta description and on /blog/
 export const TOPICS = [
+  ['Heavy machinery', /^(?!.*\b(tipper|truck|lorry|isuzu|fuso|hino|pto|ac|car|cars)\b).*(heavy machinery|heavy equipment|construction machinery|plant machinery|excavator|backhoe|jcb|wheel loader|bulldozer|motor grader|forklift|undercarriage|caterpillar|komatsu|hitachi|generator repair|compressor repair|factory machine|hydraulic system repair heavy|hydraulic pump repair nairobi|hydraulic cylinder repair nairobi)/, 'Heavy machinery repair and maintenance for excavators, loaders, bulldozers, graders, forklifts, generators and factory machines'],
   ['Tipper bodies', /tipper/, 'Tipper body design, steel thickness, hydraulics and NTSA-compliant builds for Isuzu, Hino, FAW and other trucks'],
   ['Water bowsers & tankers', /bowser|tanker|water tank|fuel tank|milk tank/, 'Water bowser and tanker fabrication, covering tank capacity, chassis choice, baffles, pumps and compliance'],
   ['Exhauster & vacuum tanks', /exhauster|vacuum|sewage|septic/, 'Exhauster and vacuum tank builds on truck chassis, covering tank size, pump, valves and compliance'],
@@ -42,7 +43,7 @@ export const topicOf = (kw) => TOPICS.find(([, re]) => re.test(kw.toLowerCase())
 // Proper case for search phrases: "isuzu frr tipper body kenya" -> "Isuzu FRR Tipper Body Kenya"
 const UPPER = new Set(('ntsa kebs kra kes ksh frr fvr fvz fsr ftr fvm nkr npr nqr nmr nlr nhr cyz cxz exz faw jac ud bmw cvt abs ac dpf egr ecu obd obd2 '
   + '4x4 4x2 6x4 6x2 8x4 4wd 2wd awd v8 v6 lc200 lc300 tx txl vx zx gx uk suv gps cbd ppf led cng lpg hgv psv hdpe grp frp diy faq dsg amg gti xt phev hp kva '
-  + 'howo jmc tgs tgm gl gx').split(' '));
+  + 'howo jmc tgs tgm gl gx jcb pto kva').split(' '));
 const SMALL = new Set('a an and as at by for from in into of on or the to vs with per'.split(' '));
 export function properCase(kw) {
   const words = kw.trim().split(/\s+/);

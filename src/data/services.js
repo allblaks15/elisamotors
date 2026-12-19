@@ -4,6 +4,7 @@
 // Prices are indicative market ranges in Kenya; every job is quoted in writing after inspection.
 
 import { RICH_GARAGE } from './services-garage.js';
+import { RICH_HEAVY, HEAVY_STEPS, HEAVY_WHY } from './services-heavy.js';
 
 export const SERVICE_GROUPS = [
   { id: 'fabrication', name: 'Body Fabrication', hub: '/services/fabrication/',
@@ -42,6 +43,11 @@ export const SERVICE_GROUPS = [
       ['brake-system-repair-nairobi', 'Brake repair'], ['car-ac-repair-nairobi', 'Car AC repair'], ['car-diagnostics-nairobi', 'Car diagnostics'],
       ['full-car-service-nairobi', 'Full car service'], ['exhaust-repair-nairobi', 'Exhaust repair'],
     ] },
+  { id: 'heavy', name: 'Heavy Machinery', hub: '/services/heavy/',
+    tags: /heavy machinery|heavy equipment|construction machinery|plant machinery|excavator|backhoe|jcb|loader|bulldozer|grader|forklift|undercarriage|caterpillar|komatsu|hitachi|generator|compressor|factory machine|hydraulic/,
+    pages: [['heavy-machinery-repair-nairobi', 'Heavy machinery repair'], ['excavator-repair-nairobi', 'Excavator repair'], ['backhoe-loader-repair-nairobi', 'Backhoe loader repair'],
+      ['wheel-loader-repair-kenya', 'Wheel loader repair'], ['bulldozer-repair-kenya', 'Bulldozer repair'], ['motor-grader-repair-kenya', 'Motor grader repair'], ['forklift-repair-nairobi', 'Forklift repair'],
+      ['hydraulic-cylinder-repair-nairobi', 'Hydraulic cylinder repair'], ['undercarriage-repair-kenya', 'Undercarriage repair'], ['heavy-equipment-engine-overhaul-kenya', 'Engine overhaul'], ['generator-repair-nairobi', 'Generator repair']] },
   { id: 'brands', name: 'Brand Specialists', hub: '/services/brands/', tags: /range rover|land rover|mercedes|bmw|audi|porsche|toyota|lexus|subaru|mazda|nissan|honda|volkswagen|\bvw\b|land cruiser|prado|isuzu|german|japanese|british|european/,
     pages: [['range-rover-garage-in-nairobi', 'Range Rover'], ['mercedes-benz-garage-in-nairobi', 'Mercedes-Benz'], ['bmw-garage-in-nairobi', 'BMW'], ['audi-garage-in-nairobi', 'Audi'],
       ['porsche-garage-in-nairobi', 'Porsche'], ['toyota-garage-in-nairobi', 'Toyota'], ['land-rover-garage-in-nairobi', 'Land Rover'], ['land-cruiser-garage-in-nairobi', 'Land Cruiser'],
@@ -97,6 +103,7 @@ const STEPS = {
 };
 STEPS.towns = STEPS.fabrication;
 STEPS.brands = STEPS.repair;
+STEPS.heavy = HEAVY_STEPS;
 STEPS.garages = STEPS.repair;
 
 const WHY = {
@@ -108,6 +115,7 @@ const WHY = {
 };
 WHY.towns = WHY.fabrication;
 WHY.brands = WHY.repair;
+WHY.heavy = HEAVY_WHY;
 WHY.garages = WHY.repair;
 
 const TOWNS = 'Nairobi, Mombasa, Nakuru, Eldoret, Kisumu, Thika, Machakos, Nyeri, Meru, Kitengela, Athi River, Ruiru, Naivasha, Nanyuki, Kericho, Kisii, Kakamega, Bungoma, Malindi, Voi and Garissa';
@@ -513,7 +521,7 @@ export const RICH = {
   },
 };
 
-Object.assign(RICH, RICH_GARAGE);
+Object.assign(RICH, RICH_GARAGE, RICH_HEAVY);
 
 // ------------------------------------------------------------------ renderer
 export const groupOf = (slug) => SERVICE_GROUPS.find((g) => g.pages.some(([s]) => s === slug));

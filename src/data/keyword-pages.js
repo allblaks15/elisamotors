@@ -55,6 +55,7 @@ export const placeOf = (kw) => {
 
 // Which dedicated service page (with full prices) each kind of search should point to
 const PRICE_PAGE = [
+  [/^(?!.*\b(tipper|truck|lorry|isuzu|pto|ac|car|cars)\b).*(heavy machinery|heavy equipment|construction machinery|plant machinery|excavator|backhoe|jcb|wheel loader|bulldozer|grader|forklift|undercarriage|caterpillar|komatsu|hitachi|generator|industrial compressor|factory machine|hydraulic pump repair nairobi|hydraulic system repair heavy)/, '/blog/heavy-machinery-repair-nairobi/', 'heavy machinery repair prices'],
   [/tint/, '/blog/car-window-tinting-nairobi/', 'window tinting prices'],
   [/wrap/, '/blog/car-wrapping-nairobi/', 'car wrapping prices'],
   [/respray|spray|paint/, '/blog/car-spray-painting-nairobi/', 'spray painting prices'],
@@ -86,7 +87,12 @@ export function keywordPost(k, h, date) {
   const wa = (t) => waA(`Hi ${site.name}, ${t}`, 'WhatsApp us');
 
   let intro, offer, why, faq;
-  if (brand) {
+  if (k.cat === 110) {
+    intro = `Need <b>${kw}</b>? Elisa Motors repairs and maintains heavy machinery for contractors, quarries, farms, factories and plant hire companies: excavators, backhoes, loaders, bulldozers, graders, forklifts, compressors, generators and factory machines. We diagnose first and quote in writing, so your machine is back to work fast.`;
+    offer = ['Diagnosis and troubleshooting', 'Engine overhauls and rebuilds', 'Hydraulic pumps, valves and cylinders', 'Transmission and powertrain repairs', 'Electrical and ECU diagnostics', 'Routine service and preventive maintenance'];
+    why = ['Diagnosis before parts are replaced', 'Engine, hydraulic and electrical repairs in one team', 'Genuine and quality aftermarket parts', 'CAT, Komatsu, Hyundai, Volvo, JCB, Hitachi, Doosan and SANY'];
+    faq = [['Which machines do you repair?', 'Excavators, backhoes, wheel loaders, bulldozers, graders, forklifts, cranes, compressors, generators and factory machines.'], ['Can you repair on site?', 'Call us with the machine and location; we advise whether it can be done on site.'], ['How do I get a quote?', `Send the machine model, hours, fault and photos to ${site.phone} on WhatsApp.`]];
+  } else if (brand) {
     const [, name, page, jobs] = brand;
     intro = `Looking for <b>${kw}</b>? Elisa Motors Garage services and repairs ${name} vehicles with the right scan tools and genuine or OEM-grade parts. We handle ${jobs}, and we give you a written quote before any work starts.`;
     offer = [`${name} servicing to the manufacturer schedule`, `${name} diagnostics with dealer-level scan tools`, 'Engine, gearbox and suspension repairs', 'Accident repair and colour-matched painting', 'Pre-purchase inspections'];

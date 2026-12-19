@@ -36,7 +36,7 @@ const brandImg = (carSlug) => GIMG(`${BRAND_IMG[carSlug]}-specialist-garage-nair
 const FAB_HEROES = ['elisa-fabrication-commercial-solutions', 'elisa-fabrication-fleet-showcase', 'elisa-fabrication-vehicle-showcase'];
 const FAB_TOPICS = new Set(['Tipper bodies', 'Water bowsers & tankers', 'Exhauster & vacuum tanks', 'Box bodies & containers', 'Cattle, dropside & flatbed bodies', 'Bus, van & special bodies', 'Truck body fabrication']);
 // Elisa Motors posters for accident, repair, service and garage guides; photos for hybrids and diagnostics
-const TOPIC_IMG = { 'Accident repair & bodywork': 'elisa-accident-repair', 'Hybrid cars': 'hybrid-car-service-nairobi', 'Diagnostics & auto electrical': 'car-diagnostics-nairobi',
+const TOPIC_IMG = { 'Heavy machinery': 'elisa-heavy-machinery', 'Accident repair & bodywork': 'elisa-accident-repair', 'Hybrid cars': 'hybrid-car-service-nairobi', 'Diagnostics & auto electrical': 'car-diagnostics-nairobi',
   'Engine, gearbox & mechanical repair': 'elisa-garage-services', 'Car service & maintenance': 'elisa-car-care', 'Garages & workshops': 'elisa-garage-services' };
 const hashOf = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 // Body fabrication guides filed under other topics: they also get the Elisa posters
@@ -94,6 +94,7 @@ function groupIdOf(p) {
   const k = p.keyword.toLowerCase();
   const own = SERVICE_GROUPS.find((g) => g.pages.some(([s]) => s === p.slug));
   if (own) return own.id;
+  if (p.topic === 'Heavy machinery') return 'heavy';
   if (isFabPost(p)) return /\b(in|along)\s+(?!kenya\b)[a-z]/.test(k) && /body build|fabricat/.test(k) ? 'towns' : 'fabrication';
   if (PAINT.test(k)) return 'painting';
   if (p.topic === 'Accident repair & bodywork') return 'accident';
@@ -377,6 +378,7 @@ const HUB_LEAD = {
   repair: 'Engine, gearbox, suspension, brakes, AC, diagnostics, auto electrical and servicing by trusted mechanics.',
   brands: 'Specialist servicing and repairs for Range Rover, Mercedes-Benz, BMW, Audi, Porsche, Toyota, Subaru, Mazda and more.',
   garages: 'A trusted car garage and mechanics in Nairobi, serving drivers from every estate, road and nearby town.',
+  heavy: 'Repair and maintenance for excavators, backhoes, loaders, bulldozers, graders, forklifts, generators and factory machines.',
   towns: 'Truck body builders serving Nairobi, Mombasa, Nakuru, Eldoret, Kisumu, Thika and towns across Kenya.',
 };
 for (const g of SERVICE_GROUPS) {

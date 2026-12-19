@@ -23,8 +23,16 @@
   // Services mega menu: click/tap toggles, Escape or outside click closes
   $$('.mega').forEach((m) => {
     const btn = m.querySelector('.mega-btn');
-    const set = (o) => { m.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); };
-    btn.addEventListener('click', (e) => { e.stopPropagation(); set(!m.classList.contains('open')); });
+    let openedAt = 0;
+    const set = (o) => { if (o && !m.classList.contains('open')) openedAt = Date.now(); m.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); };
+    let t;
+    m.addEventListener('mouseenter', () => { clearTimeout(t); set(true); });
+    m.addEventListener('mouseleave', () => { clearTimeout(t); t = setTimeout(() => set(false), 350); });
+    m.addEventListener('focusin', () => { clearTimeout(t); set(true); });
+    m.addEventListener('focusout', (e) => { if (!m.contains(e.relatedTarget)) set(false); });
+    m.querySelector('.mega-panel').addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    // a click just after hover/focus opened it keeps it open; a later click closes it
+    btn.addEventListener('click', (e) => { e.stopPropagation(); set(!m.classList.contains('open') || Date.now() - openedAt < 600); });
     document.addEventListener('click', (e) => { if (!m.contains(e.target)) set(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   });

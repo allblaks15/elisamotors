@@ -6,6 +6,7 @@
 import { RICH_GARAGE } from './services-garage.js';
 import { RICH_HEAVY, HEAVY_STEPS, HEAVY_WHY } from './services-heavy.js';
 import { RICH_TRUCK, TRUCK_STEPS, TRUCK_WHY } from './services-trucks.js';
+import { RICH_PAINT } from './services-paint.js';
 
 export const SERVICE_GROUPS = [
   { id: 'fabrication', name: 'Body Fabrication', hub: '/services/fabrication/',
@@ -20,13 +21,13 @@ export const SERVICE_GROUPS = [
   { id: 'painting', name: 'Painting & Branding', hub: '/services/painting/',
     tags: /paint|spray|respray|rangi|wrap|brand|tint|sandblast/,
     pages: [
-      ['car-spray-painting-nairobi', 'Car spray painting'], ['full-car-respray-nairobi', 'Full car respray'], ['lorry-spray-painting-in-nairobi', 'Lorry & truck painting'],
+      ['car-spray-painting-nairobi', 'Car spray painting'], ['car-painting-price-in-kenya', 'Car painting prices'], ['best-car-painting-in-nairobi', 'Best car painting'], ['full-car-painting-cost-in-kenya', 'Full car painting cost'], ['full-car-respray-nairobi', 'Full car respray'], ['lorry-spray-painting-in-nairobi', 'Lorry & truck painting'],
       ['truck-fleet-branding-and-painting-kenya', 'Fleet branding'], ['car-wrapping-nairobi', 'Car wrapping'], ['car-window-tinting-nairobi', 'Window tinting'],
     ] },
   { id: 'accident', name: 'Accident Repair & Bodywork', hub: '/services/accident/',
     tags: /accident|panel|dent|bumper|chassis straight|scratch|body repair|underrun/,
     pages: [
-      ['accident-repair-garage-nairobi', 'Accident repair'], ['panel-beating-and-spray-painting-nairobi', 'Panel beating'], ['paintless-dent-repair-nairobi', 'Paintless dent repair'],
+      ['accident-repair-garage-nairobi', 'Accident repair'], ['affordable-car-body-repair-in-nairobi', 'Affordable body repair'], ['panel-beating-and-spray-painting-nairobi', 'Panel beating'], ['paintless-dent-repair-nairobi', 'Paintless dent repair'],
       ['bumper-repair-nairobi', 'Bumper repair'], ['chassis-straightening-nairobi', 'Chassis straightening'], ['car-scratch-removal-nairobi', 'Scratch removal'],
       ['accident-damaged-truck-body-repair-kenya', 'Truck body accident repair'], ['truck-chassis-straightening-nairobi', 'Truck chassis straightening'],
     ] },
@@ -534,7 +535,7 @@ export const RICH = {
   },
 };
 
-Object.assign(RICH, RICH_GARAGE, RICH_HEAVY, RICH_TRUCK);
+Object.assign(RICH, RICH_GARAGE, RICH_HEAVY, RICH_TRUCK, RICH_PAINT);
 
 // ------------------------------------------------------------------ renderer
 export const groupOf = (slug) => SERVICE_GROUPS.find((g) => g.pages.some(([s]) => s === slug));

@@ -10,6 +10,7 @@ import { requestFormHtml } from './request-form.js';
 import { blogPosts, TOPICS, PHONE_TITLE } from './data/blog/index.js';
 import { SERVICE_GROUPS } from './data/services.js';
 import { brandOf, placeOf } from './data/keyword-pages.js';
+import { workGallery, beforeAfter, workStrip, groupGallery, workSrc } from './work-photos.js';
 
 const SRC = import.meta.dirname;
 const OUT = join(SRC, '..', 'dist');
@@ -259,6 +260,13 @@ const garage = buildGarage({ site, YEAR, I, esc, waLink, abs, add, layout, crumb
   </div>
 </section>
 
+<section class="block work-block"><div class="wrap">
+  <div class="section-head"><div><h2>Our work: recent jobs from our Nairobi workshop</h2><p>Real photos of cars, trucks and bodies we have repaired and built. Number plates are blurred to protect our customers.</p></div><a class="link-arrow" href="/garage/accident-repair/">Accident repair →</a></div>
+  <div class="ba-grid">${beforeAfter('mazda-cx8-accident-repair-before', 'mazda-cx8-accident-repair-after', 'Mazda CX-8 accident repair')}${beforeAfter('toyota-harrier-accident-repair-before', 'toyota-harrier-accident-repair-after', 'Toyota Harrier accident repair')}</div>
+  <h3 class="work-sub">Truck body fabrication and truck repair</h3>
+  ${workGallery(['truck-box-body-fabrication-nairobi', 'canter-cage-body-kenya', 'cage-truck-bodies-fabrication', 'recovery-flatbed-body-fabrication', 'steel-truck-body-welding', 'isuzu-frr-truck-repair-nairobi', 'staff-bus-front-rebuild', 'isuzu-chassis-body-mounting'])}
+</div></section>
+
 <section class="block"><div class="wrap">
   <div class="section-head"><div><h2>Truck, lorry and van body fabrication</h2><p>We build and repair bodies for vans, pickups, trucks and lorries, designed around the load you carry and the vehicle you drive.</p></div><a class="link-arrow" href="/garage/body-fabrication/">Body fabrication details →</a></div>
   <div class="two-col">
@@ -270,7 +278,7 @@ const garage = buildGarage({ site, YEAR, I, esc, waLink, abs, add, layout, crumb
     </div>
     <div>
       <figure class="garage-photo"><img src="${GIMG('elisa-fabrication-commercial-solutions')}" alt="Commercial truck body fabrication by Elisa Motors in Nairobi" title="Truck body fabrication Nairobi" width="1200" height="800" loading="lazy"></figure>
-      <figure class="garage-photo"><img src="${GIMG('truck-body-fabrication-nairobi')}" alt="Isuzu lorry with a box body, truck body fabrication in Nairobi" title="Lorry box body fabrication Kenya" width="1200" height="800" loading="lazy"></figure>
+      <figure class="garage-photo"><img src="${workSrc('truck-bodies-workshop-nairobi')}" alt="Truck bodies under construction in the Elisa Motors fabrication yard, Nairobi" title="Truck body fabrication yard, Nairobi" width="1200" height="900" loading="lazy"></figure>
     </div>
   </div>
 </div></section>
@@ -344,6 +352,7 @@ for (const p of posts) {
   const path = `/blog/${p.slug}/`;
   const cr = crumbs([['Home', '/'], ['Guides', '/blog/'], [p.crumb, path]]);
   const hero = heroOf(p);
+  const strip = workStrip(groupIdOf(p), hashOf(p.slug));
   const more = topicPosts(p.topic).filter((x) => x !== p);
   const start = more.length ? hashOf(p.slug) % more.length : 0;
   const related = [...more.slice(start), ...more.slice(0, start)].slice(0, 6);
@@ -354,6 +363,7 @@ for (const p of posts) {
   <div>
     <img class="post-hero" src="${hero}" alt="${esc(`${p.h1}: ${p.topic.toLowerCase()} by ${site.name}, Nairobi`)}" title="${esc(p.h1)}" width="1200" height="800" fetchpriority="high">
     <article class="prose post-body">${p.html}
+      ${strip.html}
       <h2>${esc(p.h1)}: FAQs</h2>${faqHtml(p.faq)}
     </article>
   </div>
@@ -367,7 +377,7 @@ for (const p of posts) {
   const article = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.h1.slice(0, 110), name: p.title, description: p.description, image: [abs(hero)], datePublished: p.published, dateModified: p.updated, inLanguage: 'en-KE', keywords: p.keyword, wordCount: wordCount(p.html),
     author: { '@type': 'Organization', name: site.name, url: site.url }, publisher: { '@id': abs('/#business') }, mainEntityOfPage: abs(path), areaServed: { '@type': 'Country', name: 'Kenya' } };
   add(path, layout({ path, title: p.title, description: p.description, body, image: hero, preload: hero, priority: 0.7,
-    images: [{ loc: abs(hero), title: p.h1, caption: p.keyword }], jsonld: [cr.ld, article, faqLd(p.faq)] }));
+    images: [{ loc: abs(hero), title: p.h1, caption: p.keyword }, ...strip.photos.map((x) => ({ loc: abs(workSrc(x.file)), title: x.caption, caption: x.alt }))], jsonld: [cr.ld, article, faqLd(p.faq)] }));
 }
 
 // Services hub pages: every page in the group, A to Z
@@ -391,6 +401,7 @@ for (const g of SERVICE_GROUPS) {
 <header class="page-head"><span class="eyebrow" style="color:var(--accent)">${esc(gName)}</span><h1>${esc(g.name)} in Nairobi &amp; Kenya</h1><p>${HUB_LEAD[g.id]} Call <a href="tel:${site.phone.replace(/\s/g, '')}">${site.phone}</a> or WhatsApp for a free quote.</p>
 <div class="hero-ctas"><a class="btn btn-primary" href="/garage/book/">Book or get a quote</a><a class="btn btn-wa" href="${waLink(`Hi, I would like a quote for ${g.name.toLowerCase()}.`)}" target="_blank" rel="noopener">${I.wa} WhatsApp us</a></div></header>
 ${featured(g).length ? `<h2>Most popular</h2><div class="chips" style="margin-bottom:18px">${featured(g).map(([h, l]) => `<a class="chip" href="${h}">${esc(l)}</a>`).join('')}</div>` : ''}
+${groupGallery(g.id) ? `<h2>Our work: ${esc(g.name.toLowerCase())}</h2><p>Recent jobs from our Nairobi workshop. Number plates are blurred.</p>${groupGallery(g.id)}` : ''}
 <h2>All ${esc(g.name.toLowerCase())} pages (${list.length})</h2>
 <ul class="sitemap-list blog-links">${list.map((p) => `<li><a href="/blog/${p.slug}/">${esc(p.h1)}</a></li>`).join('')}</ul>
 <h2>Other services</h2><div class="chips" style="margin-bottom:32px">${SERVICE_GROUPS.filter((x) => x !== g).map((x) => `<a class="chip" href="${x.hub}">${esc(x.name)}</a>`).join('')}</div>

@@ -428,6 +428,21 @@ table.spec.post-table th[scope="row"] { font-weight: 600; }
 .garage-photo { margin: 0 0 22px; }
 .garage-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); background: #e9e5dc; }
 .garage-photo figcaption { font-size: .72rem; color: var(--muted); margin-top: 6px; }
+
+/* Workshop photos: galleries, before/after and the blog "From our workshop" strip */
+.work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 26px; }
+@media (min-width: 720px) { .work-grid { grid-template-columns: repeat(3, 1fr); } .block .work-grid { grid-template-columns: repeat(4, 1fr); } }
+.work-photo { margin: 0; }
+.work-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: #e9e5dc; display: block; }
+.work-photo figcaption { font-size: .78rem; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+.prose .work-photo figcaption { font-size: .78rem; }
+.ba-grid { display: grid; gap: 18px; margin: 10px 0 22px; }
+@media (min-width: 900px) { .ba-grid { grid-template-columns: 1fr 1fr; } .ba-grid.ba-stack { grid-template-columns: 1fr; } }
+.ba-card { background: #fff; border: 1px solid var(--line, #e6e1d6); border-radius: var(--radius); padding: 14px; }
+.ba-card h3 { margin: 0 0 10px; font-size: 1.02rem; }
+.ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ba-pair b { color: var(--accent); margin-right: 4px; }
+.work-sub { margin: 8px 0 0; font-size: 1.1rem; }
 .svc-card img { width: calc(100% + 36px); margin: -18px -18px 6px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; max-width: none; }
 .svc-card { overflow: hidden; }
 .brand-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 6px 0 8px; }

@@ -1,6 +1,7 @@
 // Elisa Motors Garage: car service, repairs, diagnostics and check-ups in Nairobi, with online booking.
 // Facts about the workshop (address, hours, insurers) come from site.garage in src/config.js.
 import { requestFormHtml } from './request-form.js';
+import { workGallery, beforeAfter } from './work-photos.js';
 
 export function buildGarage(h) {
   const { site, YEAR, I, esc, waLink, abs, add, layout, crumbs, faqHtml, faqLd, MAKES, carImg } = h;
@@ -128,7 +129,9 @@ ${photo('inspection', 'Car check-up and inspection at a garage in Nairobi')}
 ${photo('diagnostics', 'Computerised car diagnostics with an OBD2 scanner in Nairobi')}
 ${photo('repair', 'Mechanic repairing a car engine in Nairobi')}
 ${photo('service', 'Mechanic checking engine oil during a car service in Nairobi')}
-${photo('hero', 'Mechanics repairing a car at Elisa Motors Garage, Nairobi')}
+<h2>Inside our workshop</h2>
+<p>Real jobs from Elisa Motors in Nairobi. Number plates are blurred to protect our customers.</p>
+${workGallery(['mazda-cx8-accident-repair-after', 'toyota-harrier-accident-repair-before', 'mazda-diesel-engine-bay-repair', 'isuzu-frr-truck-repair-nairobi', 'truck-box-body-fabrication-nairobi', 'canter-cage-body-kenya'])}
 <h2>Specialists in Range Rover, Mercedes-Benz, BMW, Audi, Porsche &amp; Toyota</h2>
 <div class="brand-grid">${BRAND_PAGES.map((b) => `<a class="brand-card" href="/garage/${b.slug}/"><img src="${b.img.replace('.webp', '-sm.webp')}" alt="${esc(`${b.name} specialist garage Nairobi`)}" title="${esc(`${b.name} specialist garage Nairobi`)}" width="600" height="400" loading="lazy"><b>${esc(b.name)}</b><span>Service &amp; repair</span></a>`).join('')}</div>
 <h2>Our garage services</h2>
@@ -206,6 +209,7 @@ ${areasHtml}`,
     lead: 'From strange noises to warning lights, our mechanics diagnose the real cause and fix it properly. We explain the problem and agree the price with you before any repair starts.',
     serviceName: 'Car repair',
     body: `
+${workGallery(['mazda-diesel-engine-bay-repair', 'toyota-harrier-engine-bay-service', 'mazda-cx8-accident-repair-after', 'toyota-harrier-repaired-side'])}
 <h2>Engine repair and engine overhaul</h2>
 <p>We repair engines that overheat, burn oil, misfire or lose power, up to a full engine overhaul. Common jobs include timing belt and timing chain replacement, cylinder head gasket repair, engine mounting replacement and fixing oil leaks. We also diagnose turbocharger, fuel pump, injector, EGR and DPF problems on modern diesel engines.</p>
 <h2>Gearbox and transmission repair</h2>
@@ -308,6 +312,10 @@ ${areasHtml}`,
     serviceName: 'Accident repair',
     body: `
 ${photo('accident', 'Accident damaged car awaiting repair at a garage in Nairobi')}
+<h2>Recent accident repairs: before and after</h2>
+<p>Real jobs from our Nairobi workshop. Number plates are blurred to protect our customers.</p>
+<div class="ba-grid ba-stack">${beforeAfter('mazda-cx8-accident-repair-before', 'mazda-cx8-accident-repair-after', 'Mazda CX-8')}${beforeAfter('toyota-harrier-accident-repair-before', 'toyota-harrier-accident-repair-after', 'Toyota Harrier')}</div>
+${workGallery(['mazda-cx8-accident-damaged-parts', 'toyota-harrier-front-parts-removed', 'mazda-cx8-repaired-rear', 'toyota-harrier-repaired-side'])}
 <h2>Accident car repair, from bodywork to mechanicals</h2>
 <p>A collision rarely damages only the panels you can see. Therefore, we inspect the whole car: body, chassis alignment, suspension, steering, radiator, lights, airbags and sensors. Then we repair the body, paint it to match and fix the mechanical damage underneath.</p>
 ${checks(['Panel beating and dent repair', 'Bumper, bonnet, fender and door repair or replacement', 'Spray painting with colour matching', 'Chassis and body alignment checks', 'Radiator, suspension and steering damage', 'Headlights, sensors and airbag warning lights'])}
@@ -362,7 +370,9 @@ ${areasHtml}`,
 ${photo('fabrication', 'Isuzu lorry with a fabricated box body, truck body fabrication in Nairobi')}
 <h2>Bodies we build</h2>
 ${checks(['Box (closed) bodies for goods and deliveries', 'Dropside and flatbed bodies', 'High-side bodies for bulk loads', 'Cattle and livestock bodies', 'Tipper bodies', 'Van shelving, racks and partitions', 'Pickup canopies and carriers', 'Repairs and modifications to existing bodies'])}
-${photo('fabrication2', 'Mitsubishi Fuso Canter lorry with a dropside body, Nairobi body fabrication')}
+<h2>Bodies from our workshop</h2>
+<p>Real photos of bodies we have built and are building in Nairobi.</p>
+${workGallery('fabrication', 12)}
 <h2>Vehicles we fabricate for</h2>
 <p>We fabricate bodies for light and medium trucks such as the Isuzu NKR, NPR and FRR, Mitsubishi Fuso Canter, Toyota Dyna, Hino and FAW, as well as vans and pickups such as the Toyota Hiace, Nissan NV350, Toyota Probox and Hilux.</p>
 <h2>Built for your business</h2>
